@@ -1,0 +1,70 @@
+/* Checkbox styles */
+
+.styled-checkbox {
+  appearance: none;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid #9ca3af;
+  border-radius: 4px;
+  background: #202020;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+/* Checkbox hover */
+.styled-checkbox:hover:not(:disabled) {
+  border-color: #4f46e5;
+}
+
+/* Checkbox keyboard focus */
+.styled-checkbox:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Checkbox disabled */
+&:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.styled-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+/* Checkbox mark */
+.styled-checkbox::before {
+  content: "";
+  width: 0.3em;
+  height: 0.55em;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+/* Checkbox mark checked */
+.styled-checkbox:checked {
+  background: #00e883;
+  border-color: #15ed06;
+}
+.styled-checkbox:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Checkbox mark indeterminate */
+.styled-checkbox:indeterminate {
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+.styled-checkbox:indeterminate::before {
+  width: 0.55em;
+  height: 44%;
+  border-right: 0;
+  border-bottom: 2px solid #fff;
+  transform: none;
+}
