@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { MainLayout } from "../layouts/main-layout/MainLayout";
 import { ApiPermissionsPage } from "../pages/api-permissions/ApiPermissionsPage";
+import { NotFoundPage } from "../pages/not-found/NotFoundPage";
 
 const router = createBrowserRouter([
   {
@@ -11,7 +12,7 @@ const router = createBrowserRouter([
       { path: "api-permissions", element: <ApiPermissionsPage /> },
     ],
   },
-  // {path: "*", element: }
+  { path: "*", element: <NotFoundPage /> },
 ]);
 
 export { router };

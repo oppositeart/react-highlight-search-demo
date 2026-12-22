@@ -1,0 +1,146 @@
+/* Page 404 styles */
+
+/* Panel styled like the outlet of the main layout, takes half of the screen and sits in its center */
+.not-found {
+  box-sizing: border-box;
+  /* On small screens the panel is wider than a half, so the text still fits */
+  width: max(50%, min(100% - 48px, 420px));
+  min-height: 50svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  padding: 24px;
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(to right, #eef2f350, #8e9eab50);
+  text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(to right, #42b852d3, #4c753bc2);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 16px 0 6px;
+    font-size: 1.4em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 100%;
+    margin: 0 0 18px;
+    line-height: 1.6;
+  }
+
+  /* The requested address looks like a search match */
+  .not-found-path {
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: #ffd54a;
+    color: #1a1923;
+    overflow-wrap: anywhere;
+  }
+
+  /* Button styled like the active item of the side menu */
+  .not-found-home {
+    padding: 8px 18px;
+    border: 2px solid #7c75ff;
+    border-radius: 999px;
+    background: linear-gradient(to right, #4f46e5, #3c36a9) border-box;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: #c8c6e0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fafafa;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.not-found-illustration {
+  width: 100%;
+  max-width: 240px;
+}
+
+/* The magnifier sweeps over the sections, the page watches it and ducks when it gets close */
+@media (prefers-reduced-motion: no-preference) {
+  .not-found-magnifier {
+    animation: not-found-sweep 9s ease-in-out infinite;
+  }
+
+  .not-found-gaze {
+    animation: not-found-gaze 9s ease-in-out infinite;
+  }
+
+  .not-found-lost-page,
+  .not-found-fingers {
+    animation: not-found-duck 9s ease-in-out infinite;
+  }
+
+  .not-found-fingers {
+    animation-name: not-found-let-go;
+  }
+}
+
+@keyframes not-found-sweep {
+  0%,
+  100% {
+    transform: translate(-90px, 10px);
+  }
+  50% {
+    transform: translate(84px, -22px);
+  }
+}
+
+@keyframes not-found-gaze {
+  0%,
+  100% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(4px, 1px);
+  }
+}
+
+@keyframes not-found-duck {
+  0%,
+  28%,
+  76%,
+  100% {
+    transform: translateY(0);
+  }
+  38%,
+  62% {
+    transform: translateY(90px);
+  }
+}
+
+@keyframes not-found-let-go {
+  0%,
+  28%,
+  76%,
+  100% {
+    opacity: 1;
+  }
+  32%,
+  72% {
+    opacity: 0;
+  }
+}
