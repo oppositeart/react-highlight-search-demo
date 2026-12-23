@@ -1,0 +1,110 @@
+/* Tabs styles */
+
+/*
+  Wrapper of the tab list and its panels.
+  Layers from the bottom: panel, tabs with the glow of the active one, content of the panel.
+*/
+.tabs {
+  --tab-border: #3d3891;
+  --tab-surface: #28282b;
+  /* Fades from purple to transparent */
+  --tab-glow: #4f46e5b3, #4f46e559 45%, #4f46e500;
+
+  /* Keeps the layers below the sticky search panel */
+  isolation: isolate;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  /* The active tab covers the top border of the panel, so there is no line between them */
+  margin-bottom: -2px;
+  /* Cuts the glow of the first tab at the left edge of the panel */
+  clip-path: inset(0 -250px -250px 0);
+}
+
+.tab {
+  position: relative;
+  padding: 14px 30px;
+  border: 2px solid var(--tab-border);
+  background: #1b1b1d;
+  color: #c8c6e0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s;
+
+  /* Neighbours share one border */
+  & + & {
+    margin-left: -2px;
+  }
+
+  &:first-child {
+    border-top-left-radius: 24px;
+  }
+
+  &:last-child {
+    border-top-right-radius: 24px;
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7c75ff;
+    outline-offset: -8px;
+  }
+
+  /*
+    The active tab and the panel share one oval glow with the center on the line between them:
+    the upper half is the background of the tab, the lower one is drawn over the panel.
+  */
+  &[aria-selected="true"] {
+    border-bottom-color: transparent;
+    background:
+      radial-gradient(125px 90px at 50% 100%, var(--tab-glow)) border-box,
+      var(--tab-surface);
+    color: var(--text);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(100% + 2px);
+      left: calc(50% - 125px);
+      width: 250px;
+      height: 90px;
+      background: radial-gradient(125px 90px at 50% 0, var(--tab-glow));
+      pointer-events: none;
+    }
+  }
+}
+
+.tab-panel {
+  border: 2px solid var(--tab-border);
+  border-radius: 0 30px 30px;
+  background: var(--tab-surface);
+
+  & > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Sits in the padding of the tab, so the tabs don't move when it appears */
+.tab-match-marker {
+  position: absolute;
+  top: calc(50% - 4px);
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd54a;
+  box-shadow: 0 0 0 3px #ffd54a40;
+
+  &[hidden] {
+    display: none;
+  }
+}

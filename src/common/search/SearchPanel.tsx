@@ -1,16 +1,14 @@
 import { useHighlightSearch } from "react-highlight-search";
+import { SEARCH_SETTINGS, type SearchStatus } from "./useSearchField.ts";
+import "./searchPanel.css";
 
-/**
- * idle - the field is empty, tooShort - no term is long enough to search,
- * pending - waiting for the debounce, done - results match the field value
- */
-type SearchStatus = "idle" | "tooShort" | "pending" | "done";
-
-type PermissionSearchType = {
+type SearchPanelType = {
   value: string;
   status: SearchStatus;
-  /** Minimum length of a search term */
-  minLength: number;
+  /** What a group of matches is called on the page, e.g. "section" */
+  groupName: string;
+  label: string;
+  placeholder: string;
   onChange: (value: string) => void;
 };
 
@@ -18,21 +16,23 @@ type PermissionSearchType = {
  * Search field with match navigation.
  * Has to be rendered inside the HighlightSearchProvider: results and navigation come from its hook.
  */
-const PermissionSearch = ({
+const SearchPanel = ({
   value,
   status,
-  minLength,
+  groupName,
+  label,
+  placeholder,
   onChange,
-}: PermissionSearchType) => {
+}: SearchPanelType) => {
   const { total, current, byGroup, next, prev } = useHighlightSearch();
 
-  const sectionCount = Object.values(byGroup).filter(Boolean).length;
+  const groupCount = Object.values(byGroup).filter(Boolean).length;
 
   let statusText = "";
   if (status === "tooShort") {
-    statusText = `Type at least ${minLength} characters`;
+    statusText = `Type at least ${SEARCH_SETTINGS.searchMinLength} characters`;
   } else if (status !== "idle" && total) {
-    statusText = `${current + 1} of ${total} · found in ${sectionCount} ${sectionCount === 1 ? "section" : "sections"}`;
+    statusText = `${current + 1} of ${total} · found in ${groupCount} ${groupName}${groupCount === 1 ? "" : "s"}`;
   } else if (status === "done") {
     statusText = "Nothing found";
   }
@@ -48,20 +48,20 @@ const PermissionSearch = ({
   };
 
   return (
-    <div className="permission-search" role="search">
-      <div className="permission-search-row">
+    <div className="search-panel" role="search">
+      <div className="search-panel-row">
         <input
           type="search"
-          className="permission-search-input"
+          className="search-panel-input"
           value={value}
           onChange={(e) => onChange(e.currentTarget.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Search permissions, e.g. view, export"
-          aria-label="Search permissions"
+          placeholder={placeholder}
+          aria-label={label}
         />
         <button
           type="button"
-          className="permission-search-nav"
+          className="search-panel-nav"
           onClick={() => prev()}
           disabled={!total}
           aria-label="Previous match"
@@ -71,7 +71,7 @@ const PermissionSearch = ({
         </button>
         <button
           type="button"
-          className="permission-search-nav"
+          className="search-panel-nav"
           onClick={() => next()}
           disabled={!total}
           aria-label="Next match"
@@ -81,11 +81,11 @@ const PermissionSearch = ({
         </button>
       </div>
 
-      <div className="permission-search-row permission-search-meta">
-        <span className="permission-search-hint">
+      <div className="search-panel-row search-panel-meta">
+        <span className="search-panel-hint">
           Separate several terms with commas
         </span>
-        <span className="permission-search-status" aria-live="polite">
+        <span className="search-panel-status" aria-live="polite">
           {statusText}
         </span>
       </div>
@@ -93,4 +93,4 @@ const PermissionSearch = ({
   );
 };
 
-export { PermissionSearch, type SearchStatus };
+export { SearchPanel };

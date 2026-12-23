@@ -66,3 +66,151 @@ export const dataPermissions = [
   { id: 28, categoryId: 5, name: "Capture Transaction", enabled: true },
   { id: 29, categoryId: 5, name: "Export Transactions", enabled: true },
 ];
+
+export type SettingValue = boolean | string;
+export type Setting = {
+  id: string;
+  name: string;
+  description: string;
+  /** A setting with options is a select, without them it is a checkbox */
+  options?: string[];
+  value: SettingValue;
+};
+export type SettingsTab = { id: string; title: string; settings: Setting[] };
+
+export const dataSettings: SettingsTab[] = [
+  {
+    id: "security",
+    title: "Security",
+    settings: [
+      {
+        id: "two-factor",
+        name: "Two-factor authentication",
+        description: "Ask for a code from your phone every time you sign in",
+        value: true,
+      },
+      {
+        id: "login-alerts",
+        name: "Login alerts",
+        description: "Send an email when someone signs in from a new device",
+        value: true,
+      },
+      {
+        id: "mask-data",
+        name: "Mask banking details",
+        description: "Hide account numbers in merchant and client profiles",
+        value: false,
+      },
+      {
+        id: "session-timeout",
+        name: "Session timeout",
+        description: "Sign out automatically after a period of inactivity",
+        options: ["15 minutes", "30 minutes", "1 hour"],
+        value: "30 minutes",
+      },
+      {
+        id: "password-expiration",
+        name: "Password expiration",
+        description: "Ask to change the password regularly",
+        options: ["Never", "Every 90 days", "Every 180 days"],
+        value: "Every 90 days",
+      },
+    ],
+  },
+  {
+    id: "performance",
+    title: "Performance",
+    settings: [
+      {
+        id: "preload",
+        name: "Preload pages",
+        description: "Load the next page in advance to open it faster",
+        value: true,
+      },
+      {
+        id: "cache-reports",
+        name: "Cache reports",
+        description: "Keep generated reports on this device",
+        value: true,
+      },
+      {
+        id: "rows-per-page",
+        name: "Rows per page",
+        description: "Shorter tables with transactions open faster",
+        options: ["25", "50", "100"],
+        value: "50",
+      },
+      {
+        id: "auto-refresh",
+        name: "Auto refresh",
+        description: "Update transactions without reloading the page",
+        options: ["Off", "Every 30 seconds", "Every minute"],
+        value: "Every minute",
+      },
+    ],
+  },
+  {
+    id: "appearance",
+    title: "Appearance",
+    settings: [
+      {
+        id: "theme",
+        name: "Theme",
+        description: "Dark, light or the same as on your device",
+        options: ["Dark", "Light", "Same as device"],
+        value: "Dark",
+      },
+      {
+        id: "font-size",
+        name: "Font size",
+        description: "Size of the text in menus, tables and reports",
+        options: ["Small", "Medium", "Large"],
+        value: "Medium",
+      },
+      {
+        id: "compact-mode",
+        name: "Compact mode",
+        description: "Reduce spacing to fit more rows on the page",
+        value: false,
+      },
+      {
+        id: "animations",
+        name: "Animations",
+        description: "Animate menus, tabs and sections",
+        value: true,
+      },
+    ],
+  },
+  {
+    id: "general",
+    title: "General",
+    settings: [
+      {
+        id: "language",
+        name: "Language",
+        description: "Language of the interface and email messages",
+        options: ["English", "Ukrainian", "Polish"],
+        value: "English",
+      },
+      {
+        id: "date-format",
+        name: "Date format",
+        description: "How dates look in tables and reports",
+        options: ["31.12.2026", "12/31/2026", "2026-12-31"],
+        value: "31.12.2026",
+      },
+      {
+        id: "daily-summary",
+        name: "Daily summary",
+        description: "Send an email with new transactions every morning",
+        value: false,
+      },
+      {
+        id: "product-news",
+        name: "Product news",
+        description: "Show a message when new features are available",
+        value: true,
+      },
+    ],
+  },
+];

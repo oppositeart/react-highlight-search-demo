@@ -5,6 +5,7 @@
   border-radius: 30px;
   margin-bottom: 1rem;
   position: relative;
+  transition: box-shadow 0.15s;
 
   &::before {
     content: "";
@@ -22,6 +23,15 @@
   /* Section with search matches gets a highlighted border */
   &.accordion--has-matches::before {
     background: linear-gradient(to right, #ffd54a, #ffd54a80);
+  }
+
+  /* The header has no shape of its own, so the whole section shows its focus */
+  &:has(.accordion-trigger:focus-visible) {
+    box-shadow: var(--focus-glow);
+
+    &:not(.accordion--has-matches)::before {
+      background: linear-gradient(to right, #7c75ff, #4c47a2);
+    }
   }
 
   h3 {
@@ -45,6 +55,11 @@
     color: inherit;
     text-align: left;
     cursor: pointer;
+
+    /* Transparent instead of none: stays visible in the high contrast mode */
+    &:focus-visible {
+      outline: 2px solid transparent;
+    }
 
     /* Accordion arrow turned down */
     &::after {

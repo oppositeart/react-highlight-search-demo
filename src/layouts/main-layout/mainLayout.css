@@ -19,6 +19,8 @@ textarea {
   --social-bg: rgba(47, 48, 58, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  /* Glow around focused elements and some hovered ones, similar to the glow of the active tab */
+  --focus-glow: 0 0 10px 2px #4f46e598, 0 0 28px 8px #4e46e52d;
 
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -119,7 +121,9 @@ body {
       color: var(--text);
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.15s;
+      transition:
+        background 0.15s,
+        box-shadow 0.15s;
 
       &::before {
         content: "";
@@ -136,6 +140,7 @@ body {
 
       &:hover {
         background: linear-gradient(to right bottom, #000000b3, #0000007a);
+        box-shadow: var(--focus-glow);
 
         &::before {
           background: linear-gradient(to right, #7c75ff, #4c47a2);
@@ -144,7 +149,8 @@ body {
 
       &:focus-visible {
         outline: 2px solid #7c75ff;
-        outline-offset: 2px;
+        outline-offset: 0;
+        box-shadow: var(--focus-glow);
       }
 
       &.active {

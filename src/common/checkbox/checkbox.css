@@ -13,18 +13,21 @@
   cursor: pointer;
   transition:
     background 0.15s,
-    border-color 0.15s;
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 /* Checkbox hover */
 .styled-checkbox:hover:not(:disabled) {
   border-color: #4f46e5;
+  box-shadow: var(--focus-glow);
 }
 
 /* Checkbox keyboard focus */
 .styled-checkbox:focus-visible {
-  outline: 2px solid #4f46e5;
+  outline: 2px solid #7c75ff;
   outline-offset: 2px;
+  box-shadow: var(--focus-glow);
 }
 
 /* Checkbox disabled */

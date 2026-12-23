@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
   HighlightSearchProvider,
   HighlightSearchWrapper,
@@ -7,7 +7,12 @@ import {
 } from "react-highlight-search";
 import { dataCategories, dataPermissions } from "../../api/mockApi";
 import { Section, SectionItem } from "../../common/accordion";
-import { PermissionSearch, type SearchStatus } from "./PermissionSearch";
+import {
+  SEARCH_SETTINGS,
+  SearchPanel,
+  hasSearchableTerm,
+  useSearchField,
+} from "../../common/search";
 import "./apiPermissionsPage.css";
 
 type CheckState = "checked" | "unchecked" | "indeterminate";
@@ -21,16 +26,6 @@ type PermissionFormStateType = Record<
     permissions: PermissionType;
   }
 >;
-
-// Shorter terms are not searched
-const SEARCH_MIN_LENGTH = 3;
-// The search starts when the user stops typing for this long
-const SEARCH_DEBOUNCE_MS = 300;
-// "center" keeps the current match clear of the sticky search panel
-const SCROLL_OPTIONS: ScrollIntoViewOptions = {
-  block: "center",
-  behavior: "smooth",
-};
 
 const getCategoryInitialCheckState = (
   checked: CheckState | undefined,
@@ -67,17 +62,6 @@ const buildInitialFormState = () =>
     return acc;
   }, {});
 
-/** "view, export" -> ["view", "export"]: comma separated input demonstrates the multi-term search */
-const parseSearchTerms = (value: string) =>
-  value
-    .split(",")
-    .map((term) => term.trim())
-    .filter(Boolean);
-
-/** At least one term is long enough for the provider to search it */
-const hasSearchableTerm = (terms: string[]) =>
-  terms.some((term) => term.length >= SEARCH_MIN_LENGTH);
-
 const ApiPermissionsPage = () => {
   // Create the local state to handle changing of form.
   // Third party state libs not used here to avoid unnecessary dependencies on demo project.
@@ -91,27 +75,12 @@ const ApiPermissionsPage = () => {
   // Sections opened by the user before the search started, restored when the search is cleared
   const openSectionsBeforeSearch = useRef<Set<number>>(new Set());
 
-  const [searchValue, setSearchValue] = useState("");
+  const { value, setValue, terms, isSearching, status, markSearched } =
+    useSearchField();
   // Number of matches in every section, the key is the groupId of its wrapper
   const [matchesBySection, setMatchesBySection] = useState<
     SearchResult["byGroup"]
   >({});
-  // Terms of the last finished search: with the debounce it runs later than the input changes
-  const [searchedTermsKey, setSearchedTermsKey] = useState("");
-
-  const searchTerms = useMemo(
-    () => parseSearchTerms(searchValue),
-    [searchValue],
-  );
-  const searchTermsKey = searchTerms.join();
-  const isSearching = hasSearchableTerm(searchTerms);
-
-  let searchStatus: SearchStatus = "idle";
-  if (isSearching) {
-    searchStatus = searchedTermsKey === searchTermsKey ? "done" : "pending";
-  } else if (searchTerms.length > 0) {
-    searchStatus = "tooShort";
-  }
 
   /**
    * Called by the provider once per search, with the results of all sections.
@@ -120,7 +89,7 @@ const ApiPermissionsPage = () => {
   const handleMatchData = useCallback(
     ({ byGroup }: SearchResult) => {
       setMatchesBySection(byGroup);
-      setSearchedTermsKey(searchTermsKey);
+      markSearched();
 
       if (!isSearching) return;
 
@@ -132,7 +101,7 @@ const ApiPermissionsPage = () => {
         ),
       );
     },
-    [isSearching, searchTermsKey],
+    [isSearching, markSearched],
   );
 
   // The user may have collapsed the section of the match we navigate to.
@@ -144,8 +113,8 @@ const ApiPermissionsPage = () => {
     setOpenSections((s) => (s.has(sectionId) ? s : new Set(s).add(sectionId)));
   }, []);
 
-  const changeSearchValue = (value: string) => {
-    const willSearch = hasSearchableTerm(parseSearchTerms(value));
+  const changeSearchValue = (newValue: string) => {
+    const willSearch = hasSearchableTerm(newValue);
 
     if (!isSearching && willSearch) {
       openSectionsBeforeSearch.current = openSections;
@@ -153,7 +122,7 @@ const ApiPermissionsPage = () => {
       setOpenSections(openSectionsBeforeSearch.current);
     }
 
-    setSearchValue(value);
+    setValue(newValue);
   };
 
   const handleSectionToggle = useCallback((id: number) => {
@@ -226,17 +195,17 @@ const ApiPermissionsPage = () => {
       <h2>Api Permissions</h2>
 
       <HighlightSearchProvider
-        searchString={searchTerms}
-        searchMinLength={SEARCH_MIN_LENGTH}
-        debounceMs={SEARCH_DEBOUNCE_MS}
-        scrollToActive={SCROLL_OPTIONS}
+        {...SEARCH_SETTINGS}
+        searchString={terms}
         onMatchData={handleMatchData}
         onActiveChange={handleActiveChange}
       >
-        <PermissionSearch
-          value={searchValue}
-          status={searchStatus}
-          minLength={SEARCH_MIN_LENGTH}
+        <SearchPanel
+          value={value}
+          status={status}
+          groupName="section"
+          label="Search permissions"
+          placeholder="Search permissions, e.g. view, export"
           onChange={changeSearchValue}
         />
 
