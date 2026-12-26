@@ -189,7 +189,7 @@ export const dataSettings: SettingsTab[] = [
         id: "language",
         name: "Language",
         description: "Language of the interface and email messages",
-        options: ["English", "Ukrainian", "Polish"],
+        options: ["English", "French", "Spanish"],
         value: "English",
       },
       {
