@@ -5,7 +5,7 @@
   z-index: 1;
   margin-bottom: 24px;
   padding: 16px 20px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: #1a1923e6;
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow);
@@ -20,16 +20,16 @@
     flex: 1;
     min-width: 0;
     padding: 10px 16px;
-    border: 2px solid #3c36a9d6;
-    border-radius: 999px;
-    background: #202020;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    background: var(--control-bg);
     outline: none;
     transition:
-      border-color 0.15s,
-      box-shadow 0.15s;
+      border-color var(--duration),
+      box-shadow var(--duration);
 
     &:focus-visible {
-      border-color: #7c75ff;
+      border-color: var(--purple-light);
       box-shadow: var(--focus-glow);
     }
   }
@@ -38,17 +38,17 @@
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-    border: 2px solid #3c36a9d6;
+    border: 2px solid var(--control-border);
     border-radius: 50%;
-    background: #202020;
+    background: var(--control-bg);
     cursor: pointer;
     transition:
-      border-color 0.15s,
-      box-shadow 0.15s;
+      border-color var(--duration),
+      box-shadow var(--duration);
 
     &:hover:not(:disabled),
     &:focus-visible {
-      border-color: #7c75ff;
+      border-color: var(--purple-light);
       outline: none;
       box-shadow: var(--focus-glow);
     }
@@ -69,7 +69,7 @@
 
   .search-panel-hint,
   .search-panel-status {
-    color: #c8c6e0;
+    color: var(--text-muted);
   }
 }
 
@@ -79,19 +79,19 @@
   a browser that doesn't know ::highlight() drops the whole rule.
 */
 ::highlight(hlsearch-span-el) {
-  background-color: #7e6d38;
+  background-color: var(--match-inactive);
   color: #fff;
 }
 ::highlight(hlsearch-span-el--active) {
-  background-color: #ffd54a;
-  color: #1a1923;
+  background-color: var(--match);
+  color: var(--match-text);
 }
 
 .hlsearch-span-el {
-  background-color: #7e6d38;
+  background-color: var(--match-inactive);
   color: #fff;
 }
 .hlsearch-span-el--active {
-  background-color: #ffd54a;
-  color: #1a1923;
+  background-color: var(--match);
+  color: var(--match-text);
 }

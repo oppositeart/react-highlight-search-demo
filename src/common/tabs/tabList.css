@@ -12,18 +12,37 @@
 
   /* Keeps the layers below the sticky search panel */
   isolation: isolate;
+  container-type: inline-size;
+}
+
+/* When the tabs don't fit, they stay in one row that can be scrolled */
+.tab-scroller {
+  --glow-height: 90px;
+
+  position: relative;
+  z-index: 1;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* Scrolling cuts everything outside of the element, so it lies over the panel to have room for the glow */
+  padding-bottom: var(--glow-height);
+  /* 2px more: the active tab covers the top border of the panel, so there is no line between them */
+  margin-bottom: calc(-2px - var(--glow-height));
+  pointer-events: none;
+
+  /* Safari before 18.2 */
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .tab-list {
   display: flex;
-  flex-wrap: wrap;
-  width: fit-content;
   position: relative;
-  z-index: 1;
-  /* The active tab covers the top border of the panel, so there is no line between them */
-  margin-bottom: -2px;
-  /* Cuts the glow of the first tab at the left edge of the panel */
-  clip-path: inset(0 -250px -250px 0);
+  width: max-content;
+  min-width: 100%;
+  /* The glow of the last tab doesn't make the row longer */
+  overflow-x: clip;
 }
 
 .tab {
@@ -31,10 +50,12 @@
   padding: 14px 30px;
   border: 2px solid var(--tab-border);
   background: #1b1b1d;
-  color: #c8c6e0;
+  color: var(--text-muted);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: color 0.15s;
+  pointer-events: auto;
+  transition: color var(--duration);
 
   /* Neighbours share one border */
   & + & {
@@ -42,11 +63,11 @@
   }
 
   &:first-child {
-    border-top-left-radius: 24px;
+    border-top-left-radius: var(--radius);
   }
 
   &:last-child {
-    border-top-right-radius: 24px;
+    border-top-right-radius: var(--radius);
   }
 
   &:hover {
@@ -54,7 +75,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid #7c75ff;
+    outline: 2px solid var(--purple-light);
     outline-offset: -8px;
   }
 
@@ -75,7 +96,7 @@
       top: calc(100% + 2px);
       left: calc(50% - 125px);
       width: 250px;
-      height: 90px;
+      height: var(--glow-height);
       background: radial-gradient(125px 90px at 50% 0, var(--tab-glow));
       pointer-events: none;
     }
@@ -93,6 +114,13 @@
   }
 }
 
+/* The tabs take the whole width, so the corner under the last one has to be square */
+@container (max-width: 560px) {
+  .tab-panel {
+    border-top-right-radius: 0;
+  }
+}
+
 /* Sits in the padding of the tab, so the tabs don't move when it appears */
 .tab-match-marker {
   position: absolute;
@@ -101,8 +129,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ffd54a;
-  box-shadow: 0 0 0 3px #ffd54a40;
+  background: var(--match);
+  box-shadow: 0 0 0 3px var(--match-halo);
 
   &[hidden] {
     display: none;

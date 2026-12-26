@@ -1,11 +1,11 @@
 /* Accordion styles */
 
 .accordion {
-  background: linear-gradient(to right bottom, #0000008c, #00000052);
+  background: var(--item-bg);
   border-radius: 30px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   position: relative;
-  transition: box-shadow 0.15s;
+  transition: box-shadow var(--duration);
 
   &::before {
     content: "";
@@ -13,16 +13,14 @@
     inset: 0;
     padding: 2px;
     border-radius: inherit;
-    background: linear-gradient(to right, #3c36a9d6, #4c47a289);
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
+    background: var(--item-border);
+    mask: var(--border-mask);
     pointer-events: none;
   }
 
   /* Section with search matches gets a highlighted border */
   &.accordion--has-matches::before {
-    background: linear-gradient(to right, #ffd54a, #ffd54a80);
+    background: linear-gradient(to right, var(--match), #ffd54a80);
   }
 
   /* The header has no shape of its own, so the whole section shows its focus */
@@ -30,7 +28,7 @@
     box-shadow: var(--focus-glow);
 
     &:not(.accordion--has-matches)::before {
-      background: linear-gradient(to right, #7c75ff, #4c47a2);
+      background: var(--item-border-hover);
     }
   }
 
@@ -67,8 +65,8 @@
       flex-shrink: 0;
       width: 0.5em;
       height: 0.5em;
-      border-right: 2px solid #4f46e5;
-      border-bottom: 2px solid #4f46e5;
+      border-right: 2px solid var(--purple);
+      border-bottom: 2px solid var(--purple);
       transform: translateY(-25%) rotate(45deg);
       transition: transform 0.2s ease;
     }
@@ -86,8 +84,8 @@
     height: 10px;
     margin: 0 16px 0 auto;
     border-radius: 50%;
-    background: #ffd54a;
-    box-shadow: 0 0 0 4px #ffd54a40;
+    background: var(--match);
+    box-shadow: 0 0 0 4px var(--match-halo);
 
     &[hidden] {
       display: none;
@@ -115,7 +113,7 @@
       display: flex;
       width: 100%;
       height: 1px;
-      background: linear-gradient(to right, #3c36a9d6, #4b47a22c);
+      background: linear-gradient(to right, var(--control-border), #4b47a22c);
       margin-bottom: 14px;
     }
   }

@@ -9,23 +9,23 @@
   height: 1.1em;
   border: 2px solid #9ca3af;
   border-radius: 4px;
-  background: #202020;
+  background: var(--control-bg);
   cursor: pointer;
   transition:
-    background 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s;
+    background var(--duration),
+    border-color var(--duration),
+    box-shadow var(--duration);
 }
 
 /* Checkbox hover */
 .styled-checkbox:hover:not(:disabled) {
-  border-color: #4f46e5;
+  border-color: var(--purple);
   box-shadow: var(--focus-glow);
 }
 
 /* Checkbox keyboard focus */
 .styled-checkbox:focus-visible {
-  outline: 2px solid #7c75ff;
+  outline: 2px solid var(--purple-light);
   outline-offset: 2px;
   box-shadow: var(--focus-glow);
 }
@@ -47,7 +47,7 @@
   border-right: 2px solid #fff;
   border-bottom: 2px solid #fff;
   transform: rotate(45deg) scale(0);
-  transition: transform 0.15s ease;
+  transition: transform var(--duration) ease;
 }
 
 /* Checkbox mark checked */
@@ -61,8 +61,8 @@
 
 /* Checkbox mark indeterminate */
 .styled-checkbox:indeterminate {
-  background: #4f46e5;
-  border-color: #4f46e5;
+  background: var(--purple);
+  border-color: var(--purple);
 }
 .styled-checkbox:indeterminate::before {
   width: 0.55em;

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import "./tabList.css";
 
 type TabType = {
@@ -21,7 +21,19 @@ type TabListType = {
  * and aria-labelledby `${id}-tab`.
  */
 const TabList = ({ tabs, activeId, label, onChange }: TabListType) => {
-  const listRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the active tab may be out of sight, e.g. when the search has opened it
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const tab = scroller?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!scroller || !tab) return;
+
+    scroller.scrollTo({
+      left: tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [activeId]);
 
   // Arrow keys, Home and End move between the tabs, Tab goes to the panel
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -36,39 +48,40 @@ const TabList = ({ tabs, activeId, label, onChange }: TabListType) => {
 
     e.preventDefault();
     onChange(tabs[nextIndex].id);
-    listRef.current
+    scrollerRef.current
       ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-      [nextIndex]?.focus();
+      [nextIndex]?.focus({ preventScroll: true });
   };
 
   return (
-    <div
-      ref={listRef}
-      className="tab-list"
-      role="tablist"
-      aria-label={label}
-      onKeyDown={handleKeyDown}
-    >
-      {tabs.map(({ id, title, hasMatches = false }) => (
-        <button
-          key={id}
-          type="button"
-          role="tab"
-          id={`${id}-tab`}
-          aria-controls={`${id}-panel`}
-          aria-selected={id === activeId}
-          tabIndex={id === activeId ? 0 : -1}
-          className="tab"
-          onClick={() => onChange(id)}
-        >
-          {title}
-          <span
-            className="tab-match-marker"
-            hidden={!hasMatches}
-            title="Matches found in this tab"
-          />
-        </button>
-      ))}
+    <div ref={scrollerRef} className="tab-scroller">
+      <div
+        className="tab-list"
+        role="tablist"
+        aria-label={label}
+        onKeyDown={handleKeyDown}
+      >
+        {tabs.map(({ id, title, hasMatches = false }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`${id}-tab`}
+            aria-controls={`${id}-panel`}
+            aria-selected={id === activeId}
+            tabIndex={id === activeId ? 0 : -1}
+            className="tab"
+            onClick={() => onChange(id)}
+          >
+            {title}
+            <span
+              className="tab-match-marker"
+              hidden={!hasMatches}
+              title="Matches found in this tab"
+            />
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
