@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router";
+import closeIcon from "../../assets/icons/close.svg";
+import menuIcon from "../../assets/icons/menu.svg";
+import shieldCheckIcon from "../../assets/icons/shield-check.svg";
+import slidersIcon from "../../assets/icons/sliders.svg";
+import { Icon } from "../../common/icon";
 
 const menu = [
-  { to: "/api-permissions", title: "Api Permissions" },
-  { to: "/user-settings", title: "User Settings" },
+  { to: "/api-permissions", title: "Api Permissions", icon: shieldCheckIcon },
+  { to: "/user-settings", title: "User Settings", icon: slidersIcon },
 ];
 
 /**
@@ -41,9 +46,7 @@ const SideMenu = () => {
         aria-controls="side-menu"
         onClick={() => setIsOpen(true)}
       >
-        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-          <path d="M2 4h16M2 10h16M2 16h16" />
-        </svg>
+        <Icon src={menuIcon} />
       </button>
 
       <div
@@ -71,9 +74,7 @@ const SideMenu = () => {
             aria-label="Close menu"
             onClick={close}
           >
-            <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
-              <path d="m4 4 12 12M16 4 4 16" />
-            </svg>
+            <Icon src={closeIcon} size={22} />
           </button>
         </div>
 
@@ -86,6 +87,7 @@ const SideMenu = () => {
             }
             onClick={() => setIsOpen(false)}
           >
+            <Icon src={item.icon} />
             {item.title}
           </NavLink>
         ))}

@@ -19,10 +19,13 @@
   .search-panel-input {
     flex: 1;
     min-width: 0;
-    padding: 10px 16px;
+    /* Room for the magnifier on the left */
+    padding: 10px 16px 10px 42px;
     border: 2px solid var(--control-border);
     border-radius: var(--radius-pill);
-    background: var(--control-bg);
+    background: var(--control-bg)
+      url("../../assets/icons/search.svg")
+      no-repeat left 14px center / 18px;
     outline: none;
     transition:
       border-color var(--duration),
