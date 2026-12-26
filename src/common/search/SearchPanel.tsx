@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useHighlightSearch } from "react-highlight-search";
 import { SEARCH_SETTINGS, type SearchStatus } from "./useSearchField.ts";
 import "./searchPanel.css";
@@ -5,10 +6,13 @@ import "./searchPanel.css";
 type SearchPanelType = {
   value: string;
   status: SearchStatus;
-  /** What a group of matches is called on the page, e.g. "section" */
-  groupName: string;
+  /** What a group of matches is called on the page, e.g. "section". Without it the groups are not counted */
+  groupName?: string;
   label: string;
   placeholder: string;
+  hint?: string;
+  /** Additional controls under the field, e.g. search options */
+  children?: ReactNode;
   onChange: (value: string) => void;
 };
 
@@ -22,6 +26,8 @@ const SearchPanel = ({
   groupName,
   label,
   placeholder,
+  hint = "Separate several terms with commas",
+  children,
   onChange,
 }: SearchPanelType) => {
   const { total, current, byGroup, next, prev } = useHighlightSearch();
@@ -31,8 +37,13 @@ const SearchPanel = ({
   let statusText = "";
   if (status === "tooShort") {
     statusText = `Type at least ${SEARCH_SETTINGS.searchMinLength} characters`;
+  } else if (status === "invalid") {
+    statusText = "The pattern is not finished or has a mistake";
   } else if (status !== "idle" && total) {
-    statusText = `${current + 1} of ${total} · found in ${groupCount} ${groupName}${groupCount === 1 ? "" : "s"}`;
+    statusText = `${current + 1} of ${total}`;
+    if (groupName) {
+      statusText += ` · found in ${groupCount} ${groupName}${groupCount === 1 ? "" : "s"}`;
+    }
   } else if (status === "done") {
     statusText = "Nothing found";
   }
@@ -81,10 +92,10 @@ const SearchPanel = ({
         </button>
       </div>
 
+      {children}
+
       <div className="search-panel-row search-panel-meta">
-        <span className="search-panel-hint">
-          Separate several terms with commas
-        </span>
+        <span className="search-panel-hint">{hint}</span>
         <span className="search-panel-status" aria-live="polite">
           {statusText}
         </span>

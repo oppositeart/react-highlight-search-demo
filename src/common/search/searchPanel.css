@@ -74,6 +74,37 @@
   .search-panel-status {
     color: var(--text-muted);
   }
+
+  @media (max-width: 768px), (max-height: 480px) {
+    /* iPhones zoom the page in when a field with a smaller font gets the focus */
+    .search-panel-input {
+      font-size: 16px;
+    }
+  }
+
+  /* Phones: more room for the text in the field */
+  @media (max-width: 480px) {
+    padding: 12px;
+
+    .search-panel-input {
+      padding: 9px 8px 9px 36px;
+      background-position-x: left 11px;
+    }
+
+    .search-panel-meta {
+      gap: 0 8px;
+      padding: 0 2px;
+    }
+  }
+
+  /* Phones in landscape: the sticky panel leaves more room for the page */
+  @media (max-height: 480px) {
+    padding-block: 8px;
+
+    .search-panel-meta {
+      margin-top: 4px;
+    }
+  }
 }
 
 /*

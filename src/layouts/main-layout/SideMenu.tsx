@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router";
 import closeIcon from "../../assets/icons/close.svg";
+import helpIcon from "../../assets/icons/help.svg";
 import menuIcon from "../../assets/icons/menu.svg";
 import shieldCheckIcon from "../../assets/icons/shield-check.svg";
 import slidersIcon from "../../assets/icons/sliders.svg";
@@ -9,14 +10,15 @@ import { Icon } from "../../common/icon";
 const menu = [
   { to: "/api-permissions", title: "Api Permissions", icon: shieldCheckIcon },
   { to: "/user-settings", title: "User Settings", icon: slidersIcon },
+  { to: "/help-center", title: "Help Center", icon: helpIcon },
 ];
 
 /**
- * Side menu. On narrow screens it becomes a drawer that slides in from the left over the dimmed page,
+ * Side menu. On narrow and low screens it becomes a drawer that slides in from the left over the dimmed page,
  * the switch between the two views is done by the media query in mainLayout.css.
  */
 const SideMenu = () => {
-  // Matters on narrow screens only, on wide ones the menu is always visible
+  // Matters for the drawer only, on big screens the menu is always visible
   const [isOpen, setIsOpen] = useState(false);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);

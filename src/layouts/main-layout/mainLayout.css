@@ -210,8 +210,8 @@ body {
   }
 }
 
-/* Narrow screens: the side menu becomes a drawer that slides in from the left over the dimmed page */
-@media (max-width: 768px) {
+/* Narrow screens and phones in landscape: the side menu becomes a drawer that slides in from the left over the dimmed page */
+@media (max-width: 768px), (max-height: 480px) {
   /* The page doesn't scroll under the open drawer */
   :root:has(.side-menu--open) {
     overflow: hidden;

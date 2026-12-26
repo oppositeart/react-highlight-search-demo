@@ -31,7 +31,7 @@
 }
 
 /* Checkbox disabled */
-&:has(input:disabled) {
+label:has(> .styled-checkbox:disabled) {
   opacity: 0.5;
   cursor: not-allowed;
 }
