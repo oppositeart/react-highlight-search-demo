@@ -54,7 +54,7 @@ const UserSettingsPage = () => {
   );
 
   return (
-    <main className="user-settings">
+    <>
       <h2>User Settings</h2>
 
       <HighlightSearchProvider
@@ -108,7 +108,7 @@ const UserSettingsPage = () => {
           ))}
         </div>
       </HighlightSearchProvider>
-    </main>
+    </>
   );
 };
 

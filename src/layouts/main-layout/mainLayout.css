@@ -101,6 +101,11 @@ body {
     border-radius: var(--radius);
     background: var(--page-bg);
 
+    /* Title of the page */
+    h2 {
+      margin-top: 0;
+    }
+
     &::before {
       content: "";
       position: absolute;

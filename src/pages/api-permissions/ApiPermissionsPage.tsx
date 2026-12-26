@@ -13,7 +13,6 @@ import {
   hasSearchableTerm,
   useSearchField,
 } from "../../common/search";
-import "./apiPermissionsPage.css";
 
 type CheckState = "checked" | "unchecked" | "indeterminate";
 
@@ -191,7 +190,7 @@ const ApiPermissionsPage = () => {
   );
 
   return (
-    <main className="api-permissions">
+    <>
       <h2>Api Permissions</h2>
 
       <HighlightSearchProvider
@@ -236,7 +235,7 @@ const ApiPermissionsPage = () => {
           </HighlightSearchWrapper>
         ))}
       </HighlightSearchProvider>
-    </main>
+    </>
   );
 };
 

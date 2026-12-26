@@ -7,9 +7,9 @@ const MainLayout = () => {
   return (
     <div className="main-layout">
       <SideMenu />
-      <div className="main-layout-outlet">
+      <main className="main-layout-outlet">
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 };
