@@ -1,0 +1,162 @@
+/* Transactions table styles */
+.transactions-table {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 320px;
+  /* Closer to the edges of the page than the rest of the content */
+  margin: 0 -20px -20px;
+
+  @media (max-width: 768px), (max-height: 480px) {
+    margin: 0 -6px -10px;
+  }
+}
+
+/* The table scrolls in its own box, so the search and the menu stay on the screen */
+.transactions-scroller {
+  /* Out of the flow, so 1,000 rows don't stretch the page */
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--control-border);
+  border-radius: var(--radius);
+  background: #28282b;
+  scrollbar-width: thin;
+
+  /* Phones in landscape: the box fits under the sticky search panel */
+  @media (max-height: 480px) {
+    position: static;
+    max-height: calc(100svh - 110px);
+  }
+
+  table {
+    width: 100%;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 4px 8px;
+    text-align: left;
+    white-space: nowrap;
+
+    &:first-child {
+      padding-left: 20px;
+    }
+
+    &:last-child {
+      padding-right: 20px;
+    }
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    padding-block: 8px;
+    background: #1b1b1d;
+  }
+
+  td {
+    border-top: 1px solid #4b47a259;
+  }
+
+  .transaction-amount {
+    text-align: right;
+  }
+
+  td.transaction-id,
+  td.transaction-date {
+    color: var(--text-muted);
+  }
+
+  td.transaction-status {
+    font-weight: 600;
+
+    [data-status="Paid"] > & {
+      color: #6fdc9c;
+    }
+
+    [data-status="Pending"] > & {
+      color: #ffb870;
+    }
+
+    [data-status="Refunded"] > & {
+      color: #aaa5ff;
+    }
+
+    [data-status="Failed"] > & {
+      color: #ff9a9a;
+    }
+  }
+}
+
+/* No room for seven columns: every transaction becomes a card and the whole page scrolls */
+@container (max-width: 640px) {
+  .transactions-scroller {
+    position: static;
+    max-height: none;
+    overflow: clip;
+
+    thead {
+      display: none;
+    }
+
+    table,
+    tbody {
+      display: block;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 12px;
+      padding: 8px 16px;
+
+      & + tr {
+        border-top: 1px solid #4b47a280;
+      }
+    }
+
+    tr td,
+    tr td:first-child,
+    tr td:last-child {
+      padding: 0;
+      border: 0;
+      white-space: normal;
+    }
+
+    .transaction-merchant {
+      order: 1;
+      font-weight: 600;
+    }
+
+    .transaction-amount {
+      order: 2;
+      font-weight: 600;
+    }
+
+    .transaction-customer {
+      order: 3;
+    }
+
+    .transaction-status {
+      order: 4;
+      text-align: right;
+    }
+
+    .transaction-date {
+      order: 5;
+    }
+
+    .transaction-method {
+      order: 6;
+      text-align: right;
+    }
+
+    .transaction-id {
+      order: 7;
+    }
+  }
+}

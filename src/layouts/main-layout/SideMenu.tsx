@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router";
+import arrowsSwapIcon from "../../assets/icons/arrows-swap.svg";
 import closeIcon from "../../assets/icons/close.svg";
 import helpIcon from "../../assets/icons/help.svg";
 import menuIcon from "../../assets/icons/menu.svg";
@@ -11,6 +12,7 @@ const menu = [
   { to: "/api-permissions", title: "Api Permissions", icon: shieldCheckIcon },
   { to: "/user-settings", title: "User Settings", icon: slidersIcon },
   { to: "/help-center", title: "Help Center", icon: helpIcon },
+  { to: "/transactions", title: "Transactions", icon: arrowsSwapIcon },
 ];
 
 /**

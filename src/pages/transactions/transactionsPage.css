@@ -1,0 +1,66 @@
+/* Transactions page styles */
+
+/* The table takes all the height that is left on the screen */
+.main-layout-outlet:has(> .transactions-table) {
+  display: flex;
+  flex-direction: column;
+
+  .search-panel {
+    margin-bottom: 16px;
+  }
+}
+
+/* The examples and the toolbar share a line when there is room for both */
+.transactions-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+
+  .search-examples {
+    margin-bottom: 0;
+
+    button {
+      padding-inline: 14px;
+    }
+  }
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+
+.transactions-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    padding: 10px 14px;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    background: var(--control-bg);
+    cursor: pointer;
+    transition:
+      border-color var(--duration),
+      box-shadow var(--duration);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--purple-light);
+      outline: none;
+      box-shadow: var(--focus-glow);
+    }
+
+    &:disabled {
+      border-color: var(--control-border);
+      box-shadow: none;
+      color: #fafafa80;
+      cursor: not-allowed;
+    }
+  }
+}

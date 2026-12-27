@@ -118,6 +118,44 @@ body {
     }
   }
 
+  /* On wide screens stands on the corner of the page, next to the content */
+  .scroll-top {
+    position: fixed;
+    right: 4px;
+    bottom: 4px;
+    /* Above the page, under the open drawer */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--control-border);
+    border-radius: 50%;
+    background: var(--control-bg);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration),
+      visibility var(--duration),
+      border-color var(--duration),
+      box-shadow var(--duration);
+
+    &.scroll-top--visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--purple-light);
+      outline: none;
+      box-shadow: var(--focus-glow);
+    }
+  }
+
   /* On wide screens only the menu itself takes part in the layout */
   .side-menu-root {
     display: contents;
@@ -229,6 +267,11 @@ body {
       h2 {
         padding-right: 52px;
       }
+    }
+
+    .scroll-top {
+      right: 16px;
+      bottom: 16px;
     }
 
     .side-menu-open,

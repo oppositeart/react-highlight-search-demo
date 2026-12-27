@@ -3,6 +3,7 @@ import { MainLayout } from "../layouts/main-layout/MainLayout";
 import { ApiPermissionsPage } from "../pages/api-permissions/ApiPermissionsPage";
 import { HelpCenterPage } from "../pages/help-center/HelpCenterPage";
 import { NotFoundPage } from "../pages/not-found/NotFoundPage";
+import { TransactionsPage } from "../pages/transactions/TransactionsPage";
 import { UserSettingsPage } from "../pages/user-settings/UserSettingsPage";
 
 const router = createBrowserRouter([
@@ -14,6 +15,7 @@ const router = createBrowserRouter([
       { path: "api-permissions", element: <ApiPermissionsPage /> },
       { path: "user-settings", element: <UserSettingsPage /> },
       { path: "help-center", element: <HelpCenterPage /> },
+      { path: "transactions", element: <TransactionsPage /> },
     ],
   },
   { path: "*", element: <NotFoundPage /> },

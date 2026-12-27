@@ -1,0 +1,32 @@
+/* Search examples styles */
+.search-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+
+  span {
+    margin-right: 4px;
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+
+  button {
+    padding: 8px 16px;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    background: var(--control-bg);
+    cursor: pointer;
+    transition:
+      border-color var(--duration),
+      box-shadow var(--duration);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--purple-light);
+      outline: none;
+      box-shadow: var(--focus-glow);
+    }
+  }
+}

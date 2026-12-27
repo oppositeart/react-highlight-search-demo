@@ -1,32 +1,91 @@
-# React + TypeScript + Vite
+# react-highlight-search demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small admin panel that shows what [react-highlight-search](https://www.npmjs.com/package/react-highlight-search) can do: find text anywhere inside React components, highlight it and move between the matches.
 
-Currently, two official plugins are available:
+All data is made up and lives in [src/api](src/api). There is no backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+You need Node.js 22.22 or newer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the address from the terminal, usually http://localhost:5173.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Checks the types and builds the app into `dist` |
+| `npm run preview` | Serves the built app |
+| `npm run lint` | Runs Oxlint |
+
+## Pages
+
+### Api Permissions
+
+One search across the sections of an accordion.
+
+- Closed sections are searched too, the ones with matches open on their own and get a marker
+- ↑ and ↓ move through the matches of all sections
+- When the search is cleared, the sections return to the state they had before it
+
+Code: [ApiPermissionsPage.tsx](src/pages/api-permissions/ApiPermissionsPage.tsx)
+
+### User Settings
+
+One search across tabs.
+
+- Tabs with matches get a marker, and moving to a match switches to its tab
+- The options of the selects are left out of the search with `data-hlsearch-ignore`
+
+Code: [UserSettingsPage.tsx](src/pages/user-settings/UserSettingsPage.tsx)
+
+### Help Center
+
+Search options on a long article.
+
+- Every term has its own color and number of matches
+- Match case, ignore accents (`cafe` finds `café`), whole words and regular expressions
+- Phrases are found even when a part of them is bold or a link
+- A list of the matches, a click on one scrolls the article to it with `goTo()`
+
+Code: [HelpCenterPage.tsx](src/pages/help-center/HelpCenterPage.tsx), [MatchList.tsx](src/pages/help-center/MatchList.tsx)
+
+### Transactions
+
+Search in a table with 1,000 rows, on every key press.
+
+- Switches between the two ways to show matches: the CSS Custom Highlight API and `<span>` tags
+- "Compare speed" runs the same search with both and shows the median time, painting included. The winner depends on the browser: the Highlight API in Chrome, `<span>` tags in Safari
+
+Code: [TransactionsPage.tsx](src/pages/transactions/TransactionsPage.tsx), [TransactionsTable.tsx](src/pages/transactions/TransactionsTable.tsx), [useRendererComparison.ts](src/pages/transactions/useRendererComparison.ts)
+
+## How the search is built
+
+Every page has the same three parts:
+
+```jsx
+<HighlightSearchProvider searchString={terms} onMatchData={handleMatchData}>
+  <SearchPanel />
+
+  <HighlightSearchWrapper groupId="agents">{content}</HighlightSearchWrapper>
+  <HighlightSearchWrapper groupId="merchants">{content}</HighlightSearchWrapper>
+</HighlightSearchProvider>
+```
+
+- `HighlightSearchProvider` holds the search settings and collects the results of all wrappers
+- [SearchPanel](src/common/search/SearchPanel.tsx) is the search field of this demo, it gets the results and the ↑ ↓ navigation from `useHighlightSearch()`
+- `HighlightSearchWrapper` marks the content to search in
+
+The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). The colors of the matches are in [searchPanel.css](src/common/search/searchPanel.css).
+
+## Browsers
+
+Matches are shown with the CSS Custom Highlight API, which doesn't change the DOM. Safari and older browsers get `<span>` tags instead, the library chooses it on its own. That is why the styles of the matches are written twice: for `::highlight()` and for the classes.
+
+## Built with
+
+React 19, TypeScript, Vite, React Router and plain CSS.

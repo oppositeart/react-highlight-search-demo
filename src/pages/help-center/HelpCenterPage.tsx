@@ -7,6 +7,7 @@ import {
 import { Checkbox } from "../../common/checkbox";
 import {
   SEARCH_SETTINGS,
+  SearchExamples,
   SearchPanel,
   useSearchField,
 } from "../../common/search";
@@ -139,21 +140,13 @@ const HelpCenterPage = () => {
           </div>
         </SearchPanel>
 
-        <div className="help-examples">
-          <span>Try:</span>
-          {examples.map((example) => (
-            <button
-              key={example.title}
-              type="button"
-              onClick={() => {
-                setValue(example.value);
-                setOptions({ ...defaultOptions, ...example.options });
-              }}
-            >
-              {example.title}
-            </button>
-          ))}
-        </div>
+        <SearchExamples
+          examples={examples}
+          onSelect={(example) => {
+            setValue(example.value);
+            setOptions({ ...defaultOptions, ...example.options });
+          }}
+        />
 
         <div className="help-content">
           <div className="help-columns">
