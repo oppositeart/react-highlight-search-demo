@@ -1,13 +1,7 @@
 /* Help Center page styles */
 
-/* Colors of the search terms. The sixth and the next ones get the usual color of a match */
+/* Color of the term with this index. The sixth and the next ones get the usual color of a match */
 .help-center {
-  --term-0: #3f63d6;
-  --term-1: #1b7d52;
-  --term-2: #b23a78;
-  --term-3: #a3561a;
-  --term-4: #14788a;
-
   [data-term] {
     --term: var(--match-inactive);
   }
@@ -25,48 +19,6 @@
   }
   [data-term="4"] {
     --term: var(--term-4);
-  }
-}
-
-/*
-  The library names the matches of every term hlsearch-term-<index>.
-  Like the common match styles in searchPanel.css, ::highlight() and <span> rules have to be separate.
-*/
-.help-article {
-  ::highlight(hlsearch-term-0) {
-    background-color: var(--term-0);
-  }
-  ::highlight(hlsearch-term-1) {
-    background-color: var(--term-1);
-  }
-  ::highlight(hlsearch-term-2) {
-    background-color: var(--term-2);
-  }
-  ::highlight(hlsearch-term-3) {
-    background-color: var(--term-3);
-  }
-  ::highlight(hlsearch-term-4) {
-    background-color: var(--term-4);
-  }
-
-  .hlsearch-term-0 {
-    background-color: var(--term-0);
-  }
-  .hlsearch-term-1 {
-    background-color: var(--term-1);
-  }
-  .hlsearch-term-2 {
-    background-color: var(--term-2);
-  }
-  .hlsearch-term-3 {
-    background-color: var(--term-3);
-  }
-  .hlsearch-term-4 {
-    background-color: var(--term-4);
-  }
-  /* After the terms, so the current match wins */
-  .hlsearch-span-el--active {
-    background-color: var(--match);
   }
 }
 

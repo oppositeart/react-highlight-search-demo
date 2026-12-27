@@ -1,5 +1,10 @@
-import { useCallback, useState } from "react";
-import { HighlightSearchProvider, type Renderer } from "react-highlight-search";
+import { useCallback, useRef, useState } from "react";
+import {
+  HighlightSearchProvider,
+  type HighlightSearchProviderHandle,
+  type Renderer,
+  type SearchResult,
+} from "react-highlight-search";
 import { createTransactions } from "../../api/mockTransactions";
 import {
   SEARCH_SETTINGS,
@@ -28,9 +33,26 @@ const TransactionsPage = () => {
   const comparison = useRendererComparison();
   const { step, reset, markSearched: markCompared } = comparison;
 
+  const searchRef = useRef<HighlightSearchProviderHandle>(null);
+  // An example is waiting for its results to scroll to the first of them
+  const isScrollPending = useRef(false);
+
+  // The table stays where it is while the user types
   const changeValue = (newValue: string) => {
+    isScrollPending.current = false;
     reset();
     setValue(newValue);
+  };
+
+  const selectExample = (newValue: string) => {
+    if (newValue === value) {
+      // The same search doesn't run again
+      searchRef.current?.goTo(0);
+      return;
+    }
+
+    changeValue(newValue);
+    isScrollPending.current = true;
   };
 
   // The measured times stay: they are about the same search
@@ -39,10 +61,18 @@ const TransactionsPage = () => {
     setRenderer(newRenderer);
   };
 
-  const handleMatchData = useCallback(() => {
-    markSearched();
-    markCompared();
-  }, [markSearched, markCompared]);
+  const handleMatchData = useCallback(
+    ({ total }: SearchResult) => {
+      markSearched();
+      markCompared();
+
+      if (isScrollPending.current && total) {
+        isScrollPending.current = false;
+        searchRef.current?.goTo(0);
+      }
+    },
+    [markSearched, markCompared],
+  );
 
   return (
     <>
@@ -51,6 +81,7 @@ const TransactionsPage = () => {
       {/* No debounce here: the search runs on every key press */}
       <HighlightSearchProvider
         {...SEARCH_SETTINGS}
+        ref={searchRef}
         debounceMs={0}
         searchString={comparison.isClearing ? [] : terms}
         renderer={step?.renderer ?? renderer}
@@ -68,7 +99,7 @@ const TransactionsPage = () => {
         <div className="transactions-controls">
           <SearchExamples
             examples={examples}
-            onSelect={(example) => changeValue(example.value)}
+            onSelect={(example) => selectExample(example.value)}
           />
           <div className="transactions-toolbar">
             <RendererSwitch

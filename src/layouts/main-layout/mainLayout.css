@@ -31,6 +31,13 @@ textarea {
   --match-inactive: #7e6d38;
   --match-halo: #ffd54a40;
 
+  /* Matches of the first five search terms, the others have the color of --match-inactive */
+  --term-0: #3f63d6;
+  --term-1: #1b7d52;
+  --term-2: #b23a78;
+  --term-3: #a3561a;
+  --term-4: #14788a;
+
   /* Big panel of a page */
   --page-bg: linear-gradient(to right, #eef2f350, #8e9eab50);
   --page-border: linear-gradient(to right, #42b852d3, #4c753bc2);

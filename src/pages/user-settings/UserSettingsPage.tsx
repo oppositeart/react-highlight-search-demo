@@ -8,6 +8,7 @@ import {
 import { dataSettings, type SettingValue } from "../../api/mockApi";
 import {
   SEARCH_SETTINGS,
+  SearchExamples,
   SearchPanel,
   useSearchField,
 } from "../../common/search";
@@ -16,6 +17,11 @@ import { SettingRow } from "./SettingRow";
 import "./userSettingsPage.css";
 
 type SettingsFormStateType = Record<string, SettingValue>;
+
+const examples = [
+  { title: "In every tab", value: "email, reports" },
+  { title: "Another tab", value: "theme, font" },
+];
 
 const buildInitialFormState = (): SettingsFormStateType =>
   Object.fromEntries(
@@ -70,6 +76,11 @@ const UserSettingsPage = () => {
           label="Search settings"
           placeholder="Search settings, e.g. email, theme"
           onChange={setValue}
+        />
+
+        <SearchExamples
+          examples={examples}
+          onSelect={(example) => setValue(example.value)}
         />
 
         <div className="tabs">

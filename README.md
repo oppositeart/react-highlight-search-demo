@@ -47,7 +47,7 @@ Code: [UserSettingsPage.tsx](src/pages/user-settings/UserSettingsPage.tsx)
 
 Search options on a long article.
 
-- Every term has its own color and number of matches
+- The number of matches for every term
 - Match case, ignore accents (`cafe` finds `café`), whole words and regular expressions
 - Phrases are found even when a part of them is bold or a link
 - A list of the matches, a click on one scrolls the article to it with `goTo()`
@@ -80,7 +80,7 @@ Every page has the same three parts:
 - [SearchPanel](src/common/search/SearchPanel.tsx) is the search field of this demo, it gets the results and the ↑ ↓ navigation from `useHighlightSearch()`
 - `HighlightSearchWrapper` marks the content to search in
 
-The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). The colors of the matches are in [searchPanel.css](src/common/search/searchPanel.css).
+The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). Every search term has its own color, the styles of the matches are in [searchPanel.css](src/common/search/searchPanel.css).
 
 ## Browsers
 

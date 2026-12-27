@@ -3,17 +3,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   margin-bottom: 24px;
+  font-size: 12px;
 
   span {
-    margin-right: 4px;
-    font-size: 1.1em;
+    margin-right: 3px;
+    font-size: 13px;
     font-weight: 600;
   }
 
   button {
-    padding: 8px 16px;
+    padding: 6px 13px;
     border: 2px solid var(--control-border);
     border-radius: var(--radius-pill);
     background: var(--control-bg);

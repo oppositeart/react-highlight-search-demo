@@ -9,6 +9,7 @@ import { dataCategories, dataPermissions } from "../../api/mockApi";
 import { Section, SectionItem } from "../../common/accordion";
 import {
   SEARCH_SETTINGS,
+  SearchExamples,
   SearchPanel,
   hasSearchableTerm,
   useSearchField,
@@ -25,6 +26,12 @@ type PermissionFormStateType = Record<
     permissions: PermissionType;
   }
 >;
+
+const examples = [
+  { title: "In every section", value: "view" },
+  { title: "Several terms", value: "create, edit, delete" },
+  { title: "Only one section", value: "refund, capture" },
+];
 
 const getCategoryInitialCheckState = (
   checked: CheckState | undefined,
@@ -206,6 +213,11 @@ const ApiPermissionsPage = () => {
           label="Search permissions"
           placeholder="Search permissions, e.g. view, export"
           onChange={changeSearchValue}
+        />
+
+        <SearchExamples
+          examples={examples}
+          onSelect={(example) => changeSearchValue(example.value)}
         />
 
         {dataCategories.map((category) => (
