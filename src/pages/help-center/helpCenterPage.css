@@ -22,42 +22,6 @@
   }
 }
 
-.help-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  margin-top: 6px;
-  padding: 0 8px;
-
-  /* The padding makes the area for a finger bigger */
-  label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 0;
-    cursor: pointer;
-  }
-
-  & + .search-panel-meta {
-    margin-top: 4px;
-  }
-
-  /* Phones: always two rows */
-  @media (max-width: 480px) {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0 8px;
-    padding: 0 2px;
-
-    label {
-      gap: 6px;
-      padding: 7px 0;
-      white-space: nowrap;
-    }
-  }
-}
-
 .help-content {
   container-type: inline-size;
 }
@@ -67,68 +31,10 @@
   grid-template-columns: minmax(0, 1fr) 260px;
   align-items: start;
   gap: 20px;
-}
 
-.help-article {
-  /* The matches come first in the document, so on narrow screens they are above the article */
-  grid-area: 1 / 1;
-  padding: 24px 28px;
-  border: 2px solid var(--control-border);
-  border-radius: var(--radius);
-  background: #28282b;
-  line-height: 1.6;
-
-  h3 {
-    margin: 0;
-    font-size: 1.4em;
-  }
-
-  h4 {
-    margin: 28px 0 0;
-    font-size: 1.1em;
-  }
-
-  p,
-  ul {
-    max-width: 70ch;
-    margin: 10px 0 0;
-  }
-
-  ul {
-    padding-left: 20px;
-  }
-
-  a {
-    color: #aaa5ff;
-  }
-
-  .help-table,
-  pre {
-    margin: 12px 0 0;
-    overflow-x: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  th,
-  td {
-    padding: 8px 12px 8px 0;
-    border-bottom: 1px solid #4b47a280;
-    text-align: left;
-    white-space: nowrap;
-  }
-
-  pre {
-    padding: 14px 18px;
-    border-radius: 12px;
-    background: #1b1b1d;
-  }
-
-  code {
-    font-family: ui-monospace, Consolas, monospace;
+  .help-article {
+    /* The matches come first in the document, so on narrow screens they are above the article */
+    grid-area: 1 / 1;
   }
 }
 
@@ -150,138 +56,6 @@
   }
 }
 
-.help-terms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 4px 4px 4px 12px;
-    border-radius: 14px;
-    background: var(--term);
-  }
-
-  .help-term {
-    min-width: 0;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
-  /* Badge, so the number doesn't look like a part of the term */
-  .help-term-count {
-    flex-shrink: 0;
-    min-width: 20px;
-    box-sizing: border-box;
-    padding: 2px 7px;
-    border-radius: var(--radius-pill);
-    background: #fafafa;
-    color: #1a1923;
-    font-size: 0.9em;
-    font-weight: 700;
-    text-align: center;
-  }
-}
-
-.help-matches {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 16px 8px;
-  border: 2px solid var(--control-border);
-  border-radius: var(--radius);
-  background: #28282b;
-
-  h3,
-  p {
-    margin: 0;
-    padding: 0 12px;
-  }
-
-  p {
-    margin-top: 6px;
-    color: var(--text-muted);
-    font-size: 0.9em;
-  }
-
-  /* The tip above the list: a line separates it from the matches */
-  p:has(+ ol) {
-    margin-inline: 12px;
-    padding: 0 0 12px;
-    border-bottom: 1px solid #4b47a2;
-  }
-
-  ol {
-    min-height: 0;
-    margin: 8px 0 0;
-    padding: 0;
-    overflow-y: auto;
-    list-style: none;
-    scrollbar-width: thin;
-  }
-
-  /* Phones in landscape: more room for the list */
-  @media (max-height: 480px) {
-    padding-block: 10px;
-
-    p {
-      margin-top: 2px;
-    }
-
-    p:has(+ ol) {
-      padding-bottom: 6px;
-    }
-
-    ol {
-      margin-top: 4px;
-    }
-  }
-
-  button {
-    width: 100%;
-    padding: 8px 12px;
-    border: 0;
-    border-radius: 12px;
-    background: none;
-    color: var(--text-muted);
-    text-align: left;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-
-    &:hover {
-      background: #ffffff14;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--purple-light);
-      outline-offset: -2px;
-    }
-
-    &[aria-current="true"] {
-      background: #4f46e559;
-      color: var(--text);
-
-      mark {
-        background: var(--match);
-        color: var(--match-text);
-      }
-    }
-  }
-
-  mark {
-    border-radius: 3px;
-    background: var(--term);
-    color: #fff;
-  }
-}
-
 /* No room for two columns: the matches go above the article */
 @container (max-width: 640px) {
   .help-columns {
@@ -294,20 +68,7 @@
     margin-bottom: 16px;
   }
 
-  .help-matches {
-    max-height: 230px;
-    box-sizing: border-box;
-
-    &.help-matches--empty {
-      display: none;
-    }
-  }
-
   .help-side:not(:has(.help-terms, ol)) {
     display: none;
-  }
-
-  .help-article {
-    padding: 20px 16px;
   }
 }

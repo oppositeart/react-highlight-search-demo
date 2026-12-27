@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useHighlightSearch } from "react-highlight-search";
 import type { MatchSnippet } from "./matchSnippet";
+import "./matchList.css";
 
 type MatchListType = {
   /** Can be shorter than the number of matches */

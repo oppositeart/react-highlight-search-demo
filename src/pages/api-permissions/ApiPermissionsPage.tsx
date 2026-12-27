@@ -5,7 +5,7 @@ import {
   type Match,
   type SearchResult,
 } from "react-highlight-search";
-import { dataCategories, dataPermissions } from "../../api/mockApi";
+import { dataCategories } from "../../api/mockPermissions";
 import { Section, SectionItem } from "../../common/accordion";
 import { CodeExample } from "../../common/code-example";
 import {
@@ -16,18 +16,7 @@ import {
   useSearchField,
 } from "../../common/search";
 import exampleCode from "./AccordionExample.tsx?raw";
-
-type CheckState = "checked" | "unchecked" | "indeterminate";
-
-type PermissionType = Record<number, { name: string; isEnabled: boolean }>;
-
-type PermissionFormStateType = Record<
-  number,
-  {
-    checked: CheckState;
-    permissions: PermissionType;
-  }
->;
+import { usePermissionsForm } from "./usePermissionsForm";
 
 const examples = [
   { title: "In every section", value: "view" },
@@ -35,46 +24,8 @@ const examples = [
   { title: "Only one section", value: "refund, capture" },
 ];
 
-const getCategoryInitialCheckState = (
-  checked: CheckState | undefined,
-  isPermissionEnabled: boolean,
-) => {
-  if (
-    (checked === "checked" && !isPermissionEnabled) ||
-    (checked === "unchecked" && isPermissionEnabled)
-  ) {
-    return "indeterminate";
-  } else if (checked === undefined) {
-    return isPermissionEnabled ? "checked" : "unchecked";
-  }
-
-  return checked;
-};
-
-// Map the initial form state.
-const buildInitialFormState = () =>
-  dataPermissions.reduce((acc: PermissionFormStateType, permission) => {
-    acc[permission.categoryId] = {
-      checked: getCategoryInitialCheckState(
-        acc[permission.categoryId]?.checked,
-        permission.enabled,
-      ),
-      permissions: {
-        ...acc[permission.categoryId]?.permissions,
-        [permission.id]: {
-          name: permission.name,
-          isEnabled: permission.enabled,
-        },
-      },
-    };
-    return acc;
-  }, {});
-
 const ApiPermissionsPage = () => {
-  // Create the local state to handle changing of form.
-  // Third party state libs not used here to avoid unnecessary dependencies on demo project.
-  const [permissionFormState, setPermissionFormState] =
-    useState<PermissionFormStateType>(buildInitialFormState);
+  const { categories, changePermission, changeCategory } = usePermissionsForm();
 
   // Accordion state is kept here, so the search can expand sections with matches
   const [openSections, setOpenSections] = useState<Set<number>>(
@@ -148,63 +99,6 @@ const ApiPermissionsPage = () => {
     });
   }, []);
 
-  const handlePermissionChange = useCallback(
-    (categoryId: number, permissionId: number, isChecked: boolean) => {
-      setPermissionFormState((s: PermissionFormStateType) => {
-        const permissions = {
-          ...s[categoryId].permissions,
-          [permissionId]: {
-            ...s[categoryId].permissions[permissionId],
-            isEnabled: isChecked,
-          },
-        };
-
-        const permissionValuesArr = Object.values(permissions);
-        const enabledCount = permissionValuesArr.filter(
-          (permission) => permission.isEnabled,
-        ).length;
-
-        // Change category's checkbox according to selected permissions inside
-        let categoryCheckState: CheckState = "indeterminate";
-        if (enabledCount === permissionValuesArr.length) {
-          categoryCheckState = "checked";
-        } else if (enabledCount === 0) {
-          categoryCheckState = "unchecked";
-        }
-
-        return {
-          ...s,
-          [categoryId]: {
-            checked: categoryCheckState,
-            permissions,
-          },
-        };
-      });
-    },
-    [],
-  );
-
-  const handleCategoryClick = useCallback(
-    (categoryId: number, isEnabled: boolean) => {
-      setPermissionFormState((s: PermissionFormStateType) => ({
-        ...s,
-        [categoryId]: {
-          ...s[categoryId],
-          checked: isEnabled ? "checked" : "unchecked",
-          permissions: Object.fromEntries(
-            Object.entries(s[categoryId].permissions).map(
-              ([permissionId, permission]) => [
-                permissionId,
-                { ...permission, isEnabled },
-              ],
-            ),
-          ),
-        },
-      }));
-    },
-    [],
-  );
-
   return (
     <>
       <h2>Api Permissions</h2>
@@ -236,29 +130,27 @@ const ApiPermissionsPage = () => {
           }}
         />
 
-        {dataCategories.map((category) => (
+        {categories.map((category) => (
           <HighlightSearchWrapper key={category.id} groupId={category.id}>
             <Section
               id={category.id}
               header={category.name}
-              checked={permissionFormState[category.id].checked}
+              checkboxLabel={`Toggle all ${category.name} permissions`}
+              checked={category.checked}
               isOpen={openSections.has(category.id)}
               hasMatches={matchesBySection[category.id] > 0}
               onToggle={handleSectionToggle}
-              onStateChange={handleCategoryClick}
+              onCheckedChange={changeCategory}
             >
-              {Object.entries(permissionFormState[category.id].permissions).map(
-                ([permissionId, permission]) => (
-                  <SectionItem
-                    key={permissionId}
-                    id={+permissionId}
-                    categoryId={category.id}
-                    name={permission.name}
-                    isChecked={permission.isEnabled}
-                    onChange={handlePermissionChange}
-                  />
-                ),
-              )}
+              {category.permissions.map((permission) => (
+                <SectionItem
+                  key={permission.id}
+                  id={permission.id}
+                  name={permission.name}
+                  isChecked={permission.isEnabled}
+                  onChange={changePermission}
+                />
+              ))}
             </Section>
           </HighlightSearchWrapper>
         ))}

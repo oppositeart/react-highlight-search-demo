@@ -1,5 +1,5 @@
 import { memo } from "react";
-import type { Setting, SettingValue } from "../../api/mockApi";
+import type { Setting, SettingValue } from "../../api/mockSettings";
 import { Checkbox } from "../../common/checkbox";
 
 type SettingRowType = {

@@ -1,0 +1,98 @@
+/* Styles and variables of the whole app */
+
+/* Reset styles */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* General styles */
+:root {
+  --text: #fafafa;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  /* Glow around focused elements and some hovered ones, similar to the glow of the active tab */
+  --focus-glow: 0 0 10px 2px #4f46e598, 0 0 28px 8px #4e46e52d;
+
+  /* Purple of the controls: main, light (hover and focus), dark (end of the gradients) */
+  --purple: #4f46e5;
+  --purple-light: #7c75ff;
+  --purple-dark: #3c36a9;
+  --text-muted: #c8c6e0;
+
+  /* Inputs, selects, round buttons */
+  --control-bg: #202020;
+  --control-border: #3c36a9d6;
+
+  /* Search matches */
+  --match: #ffd54a;
+  --match-text: #1a1923;
+  --match-inactive: #7e6d38;
+  --match-halo: #ffd54a40;
+
+  /* Matches of the first five search terms, the others have the color of --match-inactive */
+  --term-0: #3f63d6;
+  --term-1: #1b7d52;
+  --term-2: #b23a78;
+  --term-3: #a3561a;
+  --term-4: #14788a;
+
+  /* Big panel of a page */
+  --page-bg: linear-gradient(to right, #eef2f350, #8e9eab50);
+  --page-border: linear-gradient(to right, #42b852d3, #4c753bc2);
+
+  /* Menu items and accordion sections */
+  --item-bg: linear-gradient(to right bottom, #0000008c, #00000052);
+  --item-border: linear-gradient(to right, var(--control-border), #4c47a289);
+  --item-border-hover: linear-gradient(to right, var(--purple-light), #4c47a2);
+  --item-bg-active: linear-gradient(
+    to right,
+    var(--purple),
+    var(--purple-dark)
+  );
+
+  /* Leaves only the padding of an element visible: turns a gradient background into a border */
+  --border-mask:
+    linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+
+  --radius: 24px;
+  --radius-pill: 999px;
+  --duration: 0.15s;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  font: 14px var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background-image: linear-gradient(
+    to right top,
+    #000000,
+    #121212,
+    #100f15,
+    #1a1923,
+    #2d2a51
+  );
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  border: 0;
+}

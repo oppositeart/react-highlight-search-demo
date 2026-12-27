@@ -5,7 +5,7 @@ import {
   type Match,
   type SearchResult,
 } from "react-highlight-search";
-import { dataSettings, type SettingValue } from "../../api/mockApi";
+import { dataSettings, type SettingValue } from "../../api/mockSettings";
 import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,

@@ -1,0 +1,40 @@
+/* Search terms styles, the color of a term is in helpCenterPage.css */
+.help-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 4px 4px 4px 12px;
+    border-radius: 14px;
+    background: var(--term);
+  }
+
+  .help-term {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  /* Badge, so the number doesn't look like a part of the term */
+  .help-term-count {
+    flex-shrink: 0;
+    min-width: 20px;
+    box-sizing: border-box;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: #fafafa;
+    color: #1a1923;
+    font-size: 0.9em;
+    font-weight: 700;
+    text-align: center;
+  }
+}

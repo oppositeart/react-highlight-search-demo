@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 
 import arrowUpIcon from "../../assets/icons/arrow-up.svg";
 import { Icon } from "../../common/icon";
+import "./scrollTopButton.css";
 
 /** How far to scroll before the button appears, in pixels */
 const SHOW_AFTER = 200;

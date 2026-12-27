@@ -1,16 +1,20 @@
 import { memo, type ReactNode } from "react";
-import { Checkbox } from "../checkbox/Checkbox.tsx";
+import { Checkbox } from "../checkbox";
 import "./accordion.css";
+
+type CheckState = "checked" | "unchecked" | "indeterminate";
 
 type SectionType = {
   id: number;
   header: string;
-  checked: "checked" | "unchecked" | "indeterminate";
+  /** Says what the checkbox in the header does, for screen readers */
+  checkboxLabel: string;
+  checked: CheckState;
   isOpen: boolean;
   /** The section contains search matches: it gets a colored marker */
   hasMatches?: boolean;
   onToggle: (id: number) => void;
-  onStateChange: (categoryId: number, isEnabled: boolean) => void;
+  onCheckedChange: (id: number, isChecked: boolean) => void;
   children: ReactNode;
 };
 
@@ -21,21 +25,22 @@ type SectionType = {
 const SectionComponent = ({
   id,
   header,
+  checkboxLabel,
   checked,
   isOpen,
   hasMatches = false,
   onToggle,
-  onStateChange,
+  onCheckedChange,
   children,
 }: SectionType) => {
   const handleClick = () => {
     onToggle(id);
   };
 
-  const handleStateChange = (
+  const handleCheckedChange = (
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
   ) => {
-    onStateChange(id, e.currentTarget.checked);
+    onCheckedChange(id, e.currentTarget.checked);
   };
 
   return (
@@ -47,8 +52,8 @@ const SectionComponent = ({
           <Checkbox
             checked={checked === "checked"}
             indeterminate={checked === "indeterminate"}
-            onChange={handleStateChange}
-            aria-label={`Toggle all ${header} permissions`}
+            onChange={handleCheckedChange}
+            aria-label={checkboxLabel}
           />
         </label>
         <h3>
@@ -78,4 +83,4 @@ const SectionComponent = ({
 
 const Section = memo(SectionComponent);
 
-export { Section };
+export { Section, type CheckState };

@@ -1,10 +1,8 @@
 import { useCallback, useState } from "react";
 import {
   HighlightSearchProvider,
-  HighlightSearchWrapper,
   type SearchResult,
 } from "react-highlight-search";
-import { Checkbox } from "../../common/checkbox";
 import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,
@@ -16,33 +14,10 @@ import exampleCode from "./ArticleExample.tsx?raw";
 import { HelpArticle } from "./HelpArticle";
 import { MatchList } from "./MatchList";
 import { getMatchSnippet, type MatchSnippet } from "./matchSnippet";
+import { OptionList } from "./OptionList";
+import { defaultOptions, type SearchOptions } from "./searchOptions";
+import { TermList } from "./TermList";
 import "./helpCenterPage.css";
-
-type SearchOptions = {
-  matchCase: boolean;
-  ignoreAccents: boolean;
-  wholeWords: boolean;
-  isRegExp: boolean;
-};
-
-const defaultOptions: SearchOptions = {
-  matchCase: false,
-  ignoreAccents: false,
-  wholeWords: false,
-  isRegExp: false,
-};
-
-const optionList: {
-  id: keyof SearchOptions;
-  title: string;
-  /** The library applies it to plain text only, a regular expression describes it itself */
-  isTextOnly?: boolean;
-}[] = [
-  { id: "matchCase", title: "Match case" },
-  { id: "ignoreAccents", title: "Ignore accents", isTextOnly: true },
-  { id: "wholeWords", title: "Whole words", isTextOnly: true },
-  { id: "isRegExp", title: "RegExp" },
-];
 
 /** Ready searches, each one shows a feature of the library */
 const examples: {
@@ -132,24 +107,7 @@ const HelpCenterPage = () => {
             }
             onChange={setValue}
           >
-            <div
-              className="help-options"
-              role="group"
-              aria-label="Search options"
-            >
-              {optionList.map(({ id, title, isTextOnly }) => (
-                <label key={id}>
-                  <Checkbox
-                    checked={options[id]}
-                    disabled={isTextOnly && isRegExp}
-                    onChange={(e) =>
-                      setOptions({ ...options, [id]: e.currentTarget.checked })
-                    }
-                  />
-                  {title}
-                </label>
-              ))}
-            </div>
+            <OptionList options={options} onChange={setOptions} />
           </SearchPanel>
 
           <SearchExamples
@@ -164,23 +122,12 @@ const HelpCenterPage = () => {
             <div className="help-columns">
               <div className="help-side">
                 {terms.length > 0 && (
-                  <ul className="help-terms" aria-label="Matches of every term">
-                    {terms.map((term, index) => (
-                      <li key={index} data-term={index}>
-                        <span className="help-term">{String(term)}</span>{" "}
-                        <span className="help-term-count">
-                          {matchesByTerm[index] ?? 0}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <TermList terms={terms} counts={matchesByTerm} />
                 )}
                 <MatchList snippets={snippets} />
               </div>
 
-              <HighlightSearchWrapper as="article" className="help-article">
-                <HelpArticle />
-              </HighlightSearchWrapper>
+              <HelpArticle />
             </div>
           </div>
         </HighlightSearchProvider>

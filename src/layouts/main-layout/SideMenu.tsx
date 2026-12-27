@@ -7,6 +7,7 @@ import menuIcon from "../../assets/icons/menu.svg";
 import shieldCheckIcon from "../../assets/icons/shield-check.svg";
 import slidersIcon from "../../assets/icons/sliders.svg";
 import { Icon } from "../../common/icon";
+import "./sideMenu.css";
 
 const menu = [
   { to: "/api-permissions", title: "Api Permissions", icon: shieldCheckIcon },
@@ -17,7 +18,7 @@ const menu = [
 
 /**
  * Side menu. On narrow and low screens it becomes a drawer that slides in from the left over the dimmed page,
- * the switch between the two views is done by the media query in mainLayout.css.
+ * the switch between the two views is done by the media query in sideMenu.css.
  */
 const SideMenu = () => {
   // Matters for the drawer only, on big screens the menu is always visible

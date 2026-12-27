@@ -1,33 +1,22 @@
 import { memo } from "react";
-import { Checkbox } from "../checkbox/Checkbox.tsx";
+import { Checkbox } from "../checkbox";
 import "./accordion.css";
 
 type ItemType = {
   id: number;
-  categoryId: number;
   name: string;
   isChecked: boolean;
-  onChange: (
-    categoryId: number,
-    permissionId: number,
-    isChecked: boolean,
-  ) => void;
+  onChange: (id: number, isChecked: boolean) => void;
 };
 
 /**
  * Item with checkbox to use inside the Section component
  */
-const SectionItemComponent = ({
-  id,
-  categoryId,
-  name,
-  isChecked,
-  onChange,
-}: ItemType) => {
+const SectionItemComponent = ({ id, name, isChecked, onChange }: ItemType) => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
   ) => {
-    onChange(categoryId, id, e.currentTarget.checked);
+    onChange(id, e.currentTarget.checked);
   };
 
   return (

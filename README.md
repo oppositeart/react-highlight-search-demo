@@ -80,7 +80,7 @@ Every page has the same three parts:
 - [SearchPanel](src/common/search/SearchPanel.tsx) is the search field of this demo, it gets the results and the ↑ ↓ navigation from `useHighlightSearch()`
 - `HighlightSearchWrapper` marks the content to search in
 
-The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). Every search term has its own color, the styles of the matches are in [searchPanel.css](src/common/search/searchPanel.css).
+The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). Every search term has its own color, the styles of the matches are in [searchMatches.css](src/common/search/searchMatches.css).
 
 "Show code example" on every page opens a short version of its code: [AccordionExample.tsx](src/pages/api-permissions/AccordionExample.tsx), [TabsExample.tsx](src/pages/user-settings/TabsExample.tsx), [ArticleExample.tsx](src/pages/help-center/ArticleExample.tsx) and [TableExample.tsx](src/pages/transactions/TableExample.tsx). They are real components that work on their own, the pages show their source.
 

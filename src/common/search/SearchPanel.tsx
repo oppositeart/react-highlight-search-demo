@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useHighlightSearch } from "react-highlight-search";
 import { SEARCH_SETTINGS, type SearchStatus } from "./useSearchField.ts";
+import "./searchMatches.css";
 import "./searchPanel.css";
 
 type SearchPanelType = {

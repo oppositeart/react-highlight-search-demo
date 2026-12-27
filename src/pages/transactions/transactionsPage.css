@@ -1,11 +1,8 @@
 /* Transactions page styles */
 
-/* The table takes all the height that is left on the screen */
+/* The table turns into cards by the width of the page */
 .main-layout-outlet:has(> .transactions-table) {
-  /* The table turns into cards by the width of the page */
   container: transactions / inline-size;
-  display: flex;
-  flex-direction: column;
 
   .search-panel {
     margin-bottom: 16px;

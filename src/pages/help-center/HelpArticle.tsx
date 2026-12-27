@@ -1,11 +1,14 @@
 import { memo } from "react";
+import { HighlightSearchWrapper } from "react-highlight-search";
 import { Link } from "react-router";
+import "./helpArticle.css";
 
 /**
- * Static text with different markup: phrases split by bold text and links, accents, dates, a table and code
+ * Article the search works in, has to be inside HighlightSearchProvider.
+ * Static text with different markup: phrases split by bold text and links, accents, dates, a table and code.
  */
 const HelpArticleComponent = () => (
-  <>
+  <HighlightSearchWrapper as="article" className="help-article">
     <h3>Invoices, refunds and payouts</h3>
     <p>
       This article gives an overview of how money moves from a customer to a
@@ -119,7 +122,7 @@ const HelpArticleComponent = () => (
       what you want to receive in <Link to="/user-settings">User Settings</Link>
       , on the General tab.
     </p>
-  </>
+  </HighlightSearchWrapper>
 );
 
 const HelpArticle = memo(HelpArticleComponent);

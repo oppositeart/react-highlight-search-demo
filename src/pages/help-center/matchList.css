@@ -1,0 +1,104 @@
+/* List of matches styles, the color of a term is in helpCenterPage.css */
+.help-matches {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 8px;
+  border: 2px solid var(--control-border);
+  border-radius: var(--radius);
+  background: #28282b;
+
+  h3,
+  p {
+    margin: 0;
+    padding: 0 12px;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+
+  /* The tip above the list: a line separates it from the matches */
+  p:has(+ ol) {
+    margin-inline: 12px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #4b47a2;
+  }
+
+  ol {
+    min-height: 0;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: thin;
+  }
+
+  /* Phones in landscape: more room for the list */
+  @media (max-height: 480px) {
+    padding-block: 10px;
+
+    p {
+      margin-top: 2px;
+    }
+
+    p:has(+ ol) {
+      padding-bottom: 6px;
+    }
+
+    ol {
+      margin-top: 4px;
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--text-muted);
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    &:hover {
+      background: #ffffff14;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: -2px;
+    }
+
+    &[aria-current="true"] {
+      background: #4f46e559;
+      color: var(--text);
+
+      mark {
+        background: var(--match);
+        color: var(--match-text);
+      }
+    }
+  }
+
+  mark {
+    border-radius: 3px;
+    background: var(--term);
+    color: #fff;
+  }
+}
+
+/* The list is above the article, see helpCenterPage.css */
+@container (max-width: 640px) {
+  .help-matches {
+    max-height: 230px;
+    box-sizing: border-box;
+
+    &.help-matches--empty {
+      display: none;
+    }
+  }
+}
