@@ -81,8 +81,16 @@ const ApiPermissionsPage = () => {
   // Sections opened by the user before the search started, restored when the search is cleared
   const openSectionsBeforeSearch = useRef<Set<number>>(new Set());
 
-  const { value, setValue, terms, isSearching, status, markSearched } =
-    useSearchField();
+  const {
+    value,
+    setValue,
+    selectValue,
+    debounceMs,
+    terms,
+    isSearching,
+    status,
+    markSearched,
+  } = useSearchField();
   // Number of matches in every section, the key is the groupId of its wrapper
   const [matchesBySection, setMatchesBySection] = useState<
     SearchResult["byGroup"]
@@ -119,7 +127,8 @@ const ApiPermissionsPage = () => {
     setOpenSections((s) => (s.has(sectionId) ? s : new Set(s).add(sectionId)));
   }, []);
 
-  const changeSearchValue = (newValue: string) => {
+  // Has to be called before the value of the search changes
+  const keepOpenSections = (newValue: string) => {
     const willSearch = hasSearchableTerm(newValue);
 
     if (!isSearching && willSearch) {
@@ -127,8 +136,6 @@ const ApiPermissionsPage = () => {
     } else if (isSearching && !willSearch) {
       setOpenSections(openSectionsBeforeSearch.current);
     }
-
-    setValue(newValue);
   };
 
   const handleSectionToggle = useCallback((id: number) => {
@@ -202,6 +209,7 @@ const ApiPermissionsPage = () => {
 
       <HighlightSearchProvider
         {...SEARCH_SETTINGS}
+        debounceMs={debounceMs}
         searchString={terms}
         onMatchData={handleMatchData}
         onActiveChange={handleActiveChange}
@@ -212,12 +220,18 @@ const ApiPermissionsPage = () => {
           groupName="section"
           label="Search permissions"
           placeholder="Search permissions, e.g. view, export"
-          onChange={changeSearchValue}
+          onChange={(newValue) => {
+            keepOpenSections(newValue);
+            setValue(newValue);
+          }}
         />
 
         <SearchExamples
           examples={examples}
-          onSelect={(example) => changeSearchValue(example.value)}
+          onSelect={(example) => {
+            keepOpenSections(example.value);
+            selectValue(example.value);
+          }}
         />
 
         {dataCategories.map((category) => (

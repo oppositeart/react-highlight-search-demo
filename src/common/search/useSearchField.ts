@@ -19,14 +19,15 @@ type SearchFieldOptions = {
 const SEARCH_SETTINGS = {
   // Shorter terms are not searched
   searchMinLength: 3,
-  // The search starts when the user stops typing for this long
-  debounceMs: 300,
   // "center" keeps the current match clear of the sticky search panel
   scrollToActive: {
     block: "center",
     behavior: "smooth",
   } satisfies ScrollIntoViewOptions,
 };
+
+/** The search starts when the user stops typing for this long */
+const TYPING_DEBOUNCE_MS = 300;
 
 const isLongEnough = (term: string) =>
   term.length >= SEARCH_SETTINGS.searchMinLength;
@@ -58,13 +59,18 @@ const parseRegExp = (value: string, ignoreCase: boolean) => {
 
 /**
  * State of the search field.
+ * Use setValue for typing and selectValue for ready values, and pass debounceMs to the provider:
+ * only typing waits for the debounce.
  * Call markSearched from onMatchData of the provider: with the debounce the search runs later than the input changes.
  */
 const useSearchField = ({
   isRegExp = false,
   ignoreCase = true,
 }: SearchFieldOptions = {}) => {
-  const [value, setValue] = useState("");
+  const [{ value, debounceMs }, setField] = useState({
+    value: "",
+    debounceMs: 0,
+  });
   // Terms of the last finished search
   const [searchedTermsKey, setSearchedTermsKey] = useState("");
 
@@ -87,12 +93,31 @@ const useSearchField = ({
     status = "tooShort";
   }
 
+  const setValue = useCallback(
+    (newValue: string) =>
+      setField({ value: newValue, debounceMs: TYPING_DEBOUNCE_MS }),
+    [],
+  );
+  const selectValue = useCallback(
+    (newValue: string) => setField({ value: newValue, debounceMs: 0 }),
+    [],
+  );
+
   const markSearched = useCallback(
     () => setSearchedTermsKey(termsKey),
     [termsKey],
   );
 
-  return { value, setValue, terms, isSearching, status, markSearched };
+  return {
+    value,
+    setValue,
+    selectValue,
+    debounceMs,
+    terms,
+    isSearching,
+    status,
+    markSearched,
+  };
 };
 
 export {

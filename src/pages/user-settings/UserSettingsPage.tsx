@@ -34,7 +34,15 @@ const UserSettingsPage = () => {
   const [formState, setFormState] = useState(buildInitialFormState);
   const [activeTab, setActiveTab] = useState(dataSettings[0].id);
 
-  const { value, setValue, terms, status, markSearched } = useSearchField();
+  const {
+    value,
+    setValue,
+    selectValue,
+    debounceMs,
+    terms,
+    status,
+    markSearched,
+  } = useSearchField();
   // Number of matches in every tab, the key is the groupId of its wrapper
   const [matchesByTab, setMatchesByTab] = useState<SearchResult["byGroup"]>({});
 
@@ -65,6 +73,7 @@ const UserSettingsPage = () => {
 
       <HighlightSearchProvider
         {...SEARCH_SETTINGS}
+        debounceMs={debounceMs}
         searchString={terms}
         onMatchData={handleMatchData}
         onActiveChange={handleActiveChange}
@@ -80,7 +89,7 @@ const UserSettingsPage = () => {
 
         <SearchExamples
           examples={examples}
-          onSelect={(example) => setValue(example.value)}
+          onSelect={(example) => selectValue(example.value)}
         />
 
         <div className="tabs">

@@ -73,7 +73,15 @@ const HelpCenterPage = () => {
   const [options, setOptions] = useState(defaultOptions);
   const { matchCase, ignoreAccents, wholeWords, isRegExp } = options;
 
-  const { value, setValue, terms, status, markSearched } = useSearchField({
+  const {
+    value,
+    setValue,
+    selectValue,
+    debounceMs,
+    terms,
+    status,
+    markSearched,
+  } = useSearchField({
     isRegExp,
     ignoreCase: !matchCase,
   });
@@ -102,6 +110,7 @@ const HelpCenterPage = () => {
 
       <HighlightSearchProvider
         {...SEARCH_SETTINGS}
+        debounceMs={debounceMs}
         searchString={terms}
         ignoreCase={!matchCase}
         ignoreAccents={ignoreAccents}
@@ -143,7 +152,7 @@ const HelpCenterPage = () => {
         <SearchExamples
           examples={examples}
           onSelect={(example) => {
-            setValue(example.value);
+            selectValue(example.value);
             setOptions({ ...defaultOptions, ...example.options });
           }}
         />
