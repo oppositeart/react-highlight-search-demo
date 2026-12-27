@@ -27,7 +27,7 @@
   /* Phones in landscape: the box fits under the sticky search panel */
   @media (max-height: 480px) {
     position: static;
-    max-height: calc(100svh - 110px);
+    max-height: calc(100svh - 115px);
   }
 
   table {

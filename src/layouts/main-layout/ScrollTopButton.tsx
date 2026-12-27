@@ -49,9 +49,11 @@ const ScrollTopButton = () => {
       type="button"
       className={`scroll-top ${isVisible ? "scroll-top--visible" : ""}`}
       aria-label="Back to top"
+      title="Back to top"
       onClick={scrollToTop}
     >
-      <Icon src={arrowUpIcon} />
+      <Icon src={arrowUpIcon} size={22} />
+      Top
     </button>
   );
 };

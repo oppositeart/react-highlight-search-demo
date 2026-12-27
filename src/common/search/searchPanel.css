@@ -1,7 +1,7 @@
 /* Search panel */
 .search-panel {
   position: sticky;
-  top: 0;
+  top: 5px;
   z-index: 1;
   margin-bottom: 24px;
   padding: 16px 20px;
@@ -9,6 +9,31 @@
   background: #1a1923e6;
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow);
+
+  /*
+    The content under the sticky panel is as dark as the panel itself. While the page scrolls,
+    the panel gets a blue outline and quickly becomes lighter than the content, then slowly lighter to the end of the page.
+  */
+  @supports (animation-timeline: scroll()) {
+    animation-name:
+      search-panel-outline, search-panel-lighter, search-panel-lightest;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    /* The last one changes the same color as the one before it, so it must not work before its range */
+    animation-fill-mode: both, both, forwards;
+    animation-timeline: scroll(root);
+    animation-range:
+      60px 260px,
+      60px 260px,
+      260px 100%;
+  }
+
+  /* The color can't follow the scroll: the outline is always there */
+  @supports not (animation-timeline: scroll()) {
+    box-shadow:
+      0 0 0 2px var(--control-border),
+      var(--shadow);
+  }
 
   .search-panel-row {
     display: flex;
@@ -104,6 +129,37 @@
     .search-panel-meta {
       margin-top: 4px;
     }
+  }
+}
+
+@keyframes search-panel-outline {
+  from {
+    box-shadow:
+      0 0 0 2px #2a3fc400,
+      var(--shadow);
+  }
+  to {
+    box-shadow:
+      0 0 0 2px #2a3fc4a6,
+      0 12px 24px -4px #000000b3;
+  }
+}
+
+@keyframes search-panel-lighter {
+  from {
+    background-color: #1a1923e6;
+  }
+  to {
+    background-color: #3f3f47;
+  }
+}
+
+@keyframes search-panel-lightest {
+  from {
+    background-color: #3f3f47;
+  }
+  to {
+    background-color: #5a5a64;
   }
 }
 

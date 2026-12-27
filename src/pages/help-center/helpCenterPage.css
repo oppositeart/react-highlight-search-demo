@@ -184,17 +184,17 @@
   grid-area: 1 / 2;
   position: sticky;
   /* Under the sticky search panel */
-  top: 160px;
+  top: 165px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   /* Minus the space under the article, so the end of the page doesn't push the list under the panel */
-  max-height: calc(100svh - 216px);
+  max-height: calc(100svh - 221px);
 
   /* Phones in landscape: the panel and the space around the page are smaller */
   @media (max-height: 480px) {
-    top: 124px;
-    max-height: calc(100svh - 160px);
+    top: 129px;
+    max-height: calc(100svh - 165px);
   }
 }
 
