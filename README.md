@@ -82,10 +82,12 @@ Every page has the same three parts:
 
 The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). Every search term has its own color, the styles of the matches are in [searchPanel.css](src/common/search/searchPanel.css).
 
+"Show code example" on every page opens a short version of its code: [AccordionExample.tsx](src/pages/api-permissions/AccordionExample.tsx), [TabsExample.tsx](src/pages/user-settings/TabsExample.tsx), [ArticleExample.tsx](src/pages/help-center/ArticleExample.tsx) and [TableExample.tsx](src/pages/transactions/TableExample.tsx). They are real components that work on their own, the pages show their source.
+
 ## Browsers
 
 Matches are shown with the CSS Custom Highlight API, which doesn't change the DOM. Safari and older browsers get `<span>` tags instead, the library chooses it on its own. That is why the styles of the matches are written twice: for `::highlight()` and for the classes.
 
 ## Built with
 
-React 19, TypeScript, Vite, React Router and plain CSS.
+React 19, TypeScript, Vite, React Router and plain CSS. The code examples are colored by [prism-react-renderer](https://github.com/FormidableLabs/prism-react-renderer).

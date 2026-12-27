@@ -2,11 +2,31 @@
 
 /* The table takes all the height that is left on the screen */
 .main-layout-outlet:has(> .transactions-table) {
+  /* The table turns into cards by the width of the page */
+  container: transactions / inline-size;
   display: flex;
   flex-direction: column;
 
   .search-panel {
     margin-bottom: 16px;
+  }
+
+  /* Leaves more height for the table */
+  .code-example {
+    margin-bottom: -16px;
+    padding-top: 14px;
+  }
+
+  /* With cards the end of the page is too far away, so the code example goes above them */
+  @container transactions (max-width: 628px) {
+    .transactions-table {
+      order: 1;
+    }
+
+    .code-example {
+      margin: 0 0 14px;
+      padding-top: 4px;
+    }
   }
 }
 

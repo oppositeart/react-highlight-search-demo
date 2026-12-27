@@ -5,12 +5,14 @@ import {
   type SearchResult,
 } from "react-highlight-search";
 import { Checkbox } from "../../common/checkbox";
+import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,
   SearchExamples,
   SearchPanel,
   useSearchField,
 } from "../../common/search";
+import exampleCode from "./ArticleExample.tsx?raw";
 import { HelpArticle } from "./HelpArticle";
 import { MatchList } from "./MatchList";
 import { getMatchSnippet, type MatchSnippet } from "./matchSnippet";
@@ -105,83 +107,87 @@ const HelpCenterPage = () => {
   );
 
   return (
-    <div className="help-center">
-      <h2>Help Center</h2>
+    <>
+      <div className="help-center">
+        <h2>Help Center</h2>
 
-      <HighlightSearchProvider
-        {...SEARCH_SETTINGS}
-        debounceMs={debounceMs}
-        searchString={terms}
-        ignoreCase={!matchCase}
-        ignoreAccents={ignoreAccents}
-        wordMatch={wholeWords ? "word" : "anywhere"}
-        onMatchData={handleMatchData}
-      >
-        <SearchPanel
-          value={value}
-          status={status}
-          label="Search the article"
-          placeholder="Search the article, e.g. invoice, refund"
-          hint={
-            isRegExp
-              ? "The whole field is one regular expression"
-              : "Separate several terms with commas"
-          }
-          onChange={setValue}
+        <HighlightSearchProvider
+          {...SEARCH_SETTINGS}
+          debounceMs={debounceMs}
+          searchString={terms}
+          ignoreCase={!matchCase}
+          ignoreAccents={ignoreAccents}
+          wordMatch={wholeWords ? "word" : "anywhere"}
+          onMatchData={handleMatchData}
         >
-          <div
-            className="help-options"
-            role="group"
-            aria-label="Search options"
+          <SearchPanel
+            value={value}
+            status={status}
+            label="Search the article"
+            placeholder="Search the article, e.g. invoice, refund"
+            hint={
+              isRegExp
+                ? "The whole field is one regular expression"
+                : "Separate several terms with commas"
+            }
+            onChange={setValue}
           >
-            {optionList.map(({ id, title, isTextOnly }) => (
-              <label key={id}>
-                <Checkbox
-                  checked={options[id]}
-                  disabled={isTextOnly && isRegExp}
-                  onChange={(e) =>
-                    setOptions({ ...options, [id]: e.currentTarget.checked })
-                  }
-                />
-                {title}
-              </label>
-            ))}
-          </div>
-        </SearchPanel>
-
-        <SearchExamples
-          examples={examples}
-          onSelect={(example) => {
-            selectValue(example.value);
-            setOptions({ ...defaultOptions, ...example.options });
-          }}
-        />
-
-        <div className="help-content">
-          <div className="help-columns">
-            <div className="help-side">
-              {terms.length > 0 && (
-                <ul className="help-terms" aria-label="Matches of every term">
-                  {terms.map((term, index) => (
-                    <li key={index} data-term={index}>
-                      <span className="help-term">{String(term)}</span>{" "}
-                      <span className="help-term-count">
-                        {matchesByTerm[index] ?? 0}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <MatchList snippets={snippets} />
+            <div
+              className="help-options"
+              role="group"
+              aria-label="Search options"
+            >
+              {optionList.map(({ id, title, isTextOnly }) => (
+                <label key={id}>
+                  <Checkbox
+                    checked={options[id]}
+                    disabled={isTextOnly && isRegExp}
+                    onChange={(e) =>
+                      setOptions({ ...options, [id]: e.currentTarget.checked })
+                    }
+                  />
+                  {title}
+                </label>
+              ))}
             </div>
+          </SearchPanel>
 
-            <HighlightSearchWrapper as="article" className="help-article">
-              <HelpArticle />
-            </HighlightSearchWrapper>
+          <SearchExamples
+            examples={examples}
+            onSelect={(example) => {
+              selectValue(example.value);
+              setOptions({ ...defaultOptions, ...example.options });
+            }}
+          />
+
+          <div className="help-content">
+            <div className="help-columns">
+              <div className="help-side">
+                {terms.length > 0 && (
+                  <ul className="help-terms" aria-label="Matches of every term">
+                    {terms.map((term, index) => (
+                      <li key={index} data-term={index}>
+                        <span className="help-term">{String(term)}</span>{" "}
+                        <span className="help-term-count">
+                          {matchesByTerm[index] ?? 0}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <MatchList snippets={snippets} />
+              </div>
+
+              <HighlightSearchWrapper as="article" className="help-article">
+                <HelpArticle />
+              </HighlightSearchWrapper>
+            </div>
           </div>
-        </div>
-      </HighlightSearchProvider>
-    </div>
+        </HighlightSearchProvider>
+      </div>
+
+      <CodeExample code={exampleCode} />
+    </>
   );
 };
 

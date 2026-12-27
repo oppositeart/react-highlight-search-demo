@@ -6,6 +6,7 @@ import {
   type SearchResult,
 } from "react-highlight-search";
 import { dataSettings, type SettingValue } from "../../api/mockApi";
+import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,
   SearchExamples,
@@ -14,6 +15,7 @@ import {
 } from "../../common/search";
 import { TabList } from "../../common/tabs";
 import { SettingRow } from "./SettingRow";
+import exampleCode from "./TabsExample.tsx?raw";
 import "./userSettingsPage.css";
 
 type SettingsFormStateType = Record<string, SettingValue>;
@@ -128,6 +130,8 @@ const UserSettingsPage = () => {
           ))}
         </div>
       </HighlightSearchProvider>
+
+      <CodeExample code={exampleCode} />
     </>
   );
 };

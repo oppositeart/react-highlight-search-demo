@@ -15,6 +15,35 @@
   container-type: inline-size;
 }
 
+/* Width of the fading at the edges of the tabs. Registered as lengths, so they can change smoothly */
+@property --fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes tabs-fade-left {
+  from {
+    --fade-left: 0px;
+  }
+  to {
+    --fade-left: 56px;
+  }
+}
+@keyframes tabs-fade-right {
+  from {
+    --fade-right: 56px;
+  }
+  to {
+    --fade-right: 0px;
+  }
+}
+
 /* When the tabs don't fit, they stay in one row that can be scrolled */
 .tab-scroller {
   --glow-height: 90px;
@@ -29,6 +58,26 @@
   /* 2px more: the active tab covers the top border of the panel, so there is no line between them */
   margin-bottom: calc(-2px - var(--glow-height));
   pointer-events: none;
+
+  /*
+    The edge with more tabs behind it fades out. The scroll position drives the animations:
+    without a scroll they don't run, and browsers that don't know them show the tabs without the fading.
+  */
+  @supports (animation-timeline: scroll()) {
+    mask: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-left),
+      #000 calc(100% - var(--fade-right)),
+      transparent
+    );
+    animation: linear both;
+    animation-name: tabs-fade-left, tabs-fade-right;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 56px,
+      calc(100% - 56px) 100%;
+  }
 
   /* Safari before 18.2 */
   &::-webkit-scrollbar {

@@ -1,19 +1,20 @@
 /* Transactions table styles */
 .transactions-table {
-  container-type: inline-size;
   position: relative;
   flex: 1 0 auto;
   min-height: 320px;
-  /* Closer to the edges of the page than the rest of the content */
-  margin: 0 -20px -20px;
 
-  @media (max-width: 768px), (max-height: 480px) {
-    margin: 0 -6px -10px;
+  /* The box has its own height here, see .transactions-scroller */
+  @media (max-height: 480px) {
+    min-height: 0;
   }
 }
 
 /* The table scrolls in its own box, so the search and the menu stay on the screen */
 .transactions-scroller {
+  /* Space at the left and right edges of the rows */
+  --edge: 20px;
+
   /* Out of the flow, so 1,000 rows don't stretch the page */
   position: absolute;
   inset: 0;
@@ -26,6 +27,9 @@
 
   /* Phones in landscape: the box fits under the sticky search panel */
   @media (max-height: 480px) {
+    /* All columns fit into the screen */
+    --edge: 14px;
+
     position: static;
     max-height: calc(100svh - 115px);
   }
@@ -43,11 +47,11 @@
     white-space: nowrap;
 
     &:first-child {
-      padding-left: 20px;
+      padding-left: var(--edge);
     }
 
     &:last-child {
-      padding-right: 20px;
+      padding-right: var(--edge);
     }
   }
 
@@ -93,7 +97,7 @@
 }
 
 /* No room for seven columns: every transaction becomes a card and the whole page scrolls */
-@container (max-width: 640px) {
+@container transactions (max-width: 628px) {
   .transactions-scroller {
     position: static;
     max-height: none;

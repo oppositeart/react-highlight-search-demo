@@ -1,0 +1,172 @@
+/* Code example styles */
+
+/* The block stands at the bottom of the page, even when the content is short */
+.main-layout-outlet:has(> .code-example) {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-example {
+  /* The line goes through the middle of the button, the code slides out from under it */
+  --button-height: 30px;
+  --slide: 0.35s ease;
+
+  /* The z-index of the button works only inside the block, so the sticky search panel stays above it */
+  isolation: isolate;
+  margin-top: auto;
+  /* At the bottom: the part of the button that is lower than the closed code */
+  padding: 20px 0 calc(var(--button-height) / 2 - 3px);
+  /* Space under the code after it was opened and scrolled to */
+  scroll-margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.code-example-line {
+  position: relative;
+  /* Above the code */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--button-height);
+
+  /* Fades out on both sides of the button */
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--purple-dark) 65%);
+    transition: opacity var(--slide);
+  }
+
+  &::after {
+    transform: scaleX(-1);
+  }
+
+  /* The border of the open code takes the place of the line */
+  .code-example--open &::before,
+  .code-example--open &::after {
+    opacity: 0;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 13px;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    background: var(--control-bg);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color var(--duration),
+      box-shadow var(--duration);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--purple-light);
+      outline: none;
+      box-shadow: var(--focus-glow);
+    }
+
+    .icon {
+      color: var(--purple-light);
+    }
+
+    .icon:last-child {
+      transition: transform var(--slide);
+    }
+
+    &[aria-expanded="true"] .icon:last-child {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+/* The height of a grid row can be animated without knowing the height of the code */
+.code-example-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* The top border of the code lies exactly on the line */
+  margin-top: calc(var(--button-height) / -2 - 1px);
+  transition: grid-template-rows var(--slide);
+
+  .code-example--open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Has the border, so all corners are round while it grows. The code stays at its bottom edge and moves with it */
+.code-example-clip {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  /* Place for the border */
+  padding: 2px;
+  border-radius: var(--radius);
+  background: #1b1b1d;
+  /* Closed, only the borders are left. They disappear at the end of the closing */
+  opacity: 0;
+  transition: opacity 0.1s 0.25s;
+
+  .code-example--open & {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  /* The same gradient border as the sections of the accordion have */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: var(--item-border);
+    mask: var(--border-mask);
+    pointer-events: none;
+  }
+
+  &:has(pre:focus-visible)::before {
+    background: var(--item-border-hover);
+  }
+}
+
+.code-example pre {
+  /* Long lines scroll inside the block and don't stretch the page */
+  contain: inline-size;
+  flex-shrink: 0;
+  max-height: min(480px, 60svh);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 28px 20px 16px;
+  overflow: auto;
+  line-height: 1.55;
+  letter-spacing: 0;
+  tab-size: 2;
+  scrollbar-width: thin;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  code {
+    font-family: ui-monospace, Consolas, monospace;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-example {
+    --slide: 0s;
+  }
+
+  .code-example-clip {
+    transition: none;
+  }
+}

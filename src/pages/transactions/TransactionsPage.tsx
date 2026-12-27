@@ -6,6 +6,7 @@ import {
   type SearchResult,
 } from "react-highlight-search";
 import { createTransactions } from "../../api/mockTransactions";
+import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,
   SearchExamples,
@@ -14,6 +15,7 @@ import {
 } from "../../common/search";
 import { RendererSwitch } from "./RendererSwitch";
 import { defaultRenderer, isHighlightSupported } from "./rendererSupport";
+import exampleCode from "./TableExample.tsx?raw";
 import { TransactionsTable } from "./TransactionsTable";
 import { COMPARISON_RUNS, useRendererComparison } from "./useRendererComparison";
 import "./transactionsPage.css";
@@ -127,6 +129,8 @@ const TransactionsPage = () => {
 
         <TransactionsTable transactions={transactions} />
       </HighlightSearchProvider>
+
+      <CodeExample code={exampleCode} />
     </>
   );
 };

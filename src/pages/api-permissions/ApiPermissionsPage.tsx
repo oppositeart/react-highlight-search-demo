@@ -7,6 +7,7 @@ import {
 } from "react-highlight-search";
 import { dataCategories, dataPermissions } from "../../api/mockApi";
 import { Section, SectionItem } from "../../common/accordion";
+import { CodeExample } from "../../common/code-example";
 import {
   SEARCH_SETTINGS,
   SearchExamples,
@@ -14,6 +15,7 @@ import {
   hasSearchableTerm,
   useSearchField,
 } from "../../common/search";
+import exampleCode from "./AccordionExample.tsx?raw";
 
 type CheckState = "checked" | "unchecked" | "indeterminate";
 
@@ -261,6 +263,8 @@ const ApiPermissionsPage = () => {
           </HighlightSearchWrapper>
         ))}
       </HighlightSearchProvider>
+
+      <CodeExample code={exampleCode} />
     </>
   );
 };
