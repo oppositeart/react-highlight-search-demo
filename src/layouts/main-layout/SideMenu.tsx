@@ -98,6 +98,17 @@ const SideMenu = () => {
             {item.title}
           </NavLink>
         ))}
+
+        <p className="side-menu-author">
+          Made by Vladyslav Dotsenko
+          <a
+            href="https://github.com/oppositeart"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </p>
       </nav>
     </div>
   );
