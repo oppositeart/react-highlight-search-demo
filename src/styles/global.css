@@ -21,6 +21,8 @@ textarea {
   --purple: #4f46e5;
   --purple-light: #7c75ff;
   --purple-dark: #3c36a9;
+  /* Checked checkboxes and the icons of the features */
+  --green: #00e883;
   --text-muted: #c8c6e0;
 
   /* Inputs, selects, round buttons */

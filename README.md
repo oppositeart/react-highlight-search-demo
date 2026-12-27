@@ -24,6 +24,12 @@ Then open the address from the terminal, usually http://localhost:5173.
 
 ## Pages
 
+### About
+
+A short description of the library, taken from its page on npm: the features with links to the pages that show them, the installation and the supported browsers. The version comes from the installed package.
+
+Code: [AboutPage.tsx](src/pages/about/AboutPage.tsx), [features.ts](src/pages/about/features.ts)
+
 ### Api Permissions
 
 One search across the sections of an accordion.
@@ -65,7 +71,7 @@ Code: [TransactionsPage.tsx](src/pages/transactions/TransactionsPage.tsx), [Tran
 
 ## How the search is built
 
-Every page has the same three parts:
+Every page with a search has the same three parts:
 
 ```jsx
 <HighlightSearchProvider searchString={terms} onMatchData={handleMatchData}>
@@ -82,7 +88,7 @@ Every page has the same three parts:
 
 The shared settings, such as the minimum length of a term and the debounce, are in [useSearchField.ts](src/common/search/useSearchField.ts). Every search term has its own color, the styles of the matches are in [searchMatches.css](src/common/search/searchMatches.css).
 
-"Show code example" on every page opens a short version of its code: [AccordionExample.tsx](src/pages/api-permissions/AccordionExample.tsx), [TabsExample.tsx](src/pages/user-settings/TabsExample.tsx), [ArticleExample.tsx](src/pages/help-center/ArticleExample.tsx) and [TableExample.tsx](src/pages/transactions/TableExample.tsx). They are real components that work on their own, the pages show their source.
+"Show code example" on every page opens a short version of its code: [QuickStartExample.tsx](src/pages/about/QuickStartExample.tsx), [AccordionExample.tsx](src/pages/api-permissions/AccordionExample.tsx), [TabsExample.tsx](src/pages/user-settings/TabsExample.tsx), [ArticleExample.tsx](src/pages/help-center/ArticleExample.tsx) and [TableExample.tsx](src/pages/transactions/TableExample.tsx). They are real components that work on their own, the pages show their source.
 
 ## Browsers
 

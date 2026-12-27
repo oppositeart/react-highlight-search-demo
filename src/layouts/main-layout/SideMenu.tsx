@@ -4,12 +4,14 @@ import arrowsSwapIcon from "../../assets/icons/arrows-swap.svg";
 import closeIcon from "../../assets/icons/close.svg";
 import helpIcon from "../../assets/icons/help.svg";
 import menuIcon from "../../assets/icons/menu.svg";
+import packageIcon from "../../assets/icons/package.svg";
 import shieldCheckIcon from "../../assets/icons/shield-check.svg";
 import slidersIcon from "../../assets/icons/sliders.svg";
 import { Icon } from "../../common/icon";
 import "./sideMenu.css";
 
 const menu = [
+  { to: "/about", title: "About", icon: packageIcon },
   { to: "/api-permissions", title: "Api Permissions", icon: shieldCheckIcon },
   { to: "/user-settings", title: "User Settings", icon: slidersIcon },
   { to: "/help-center", title: "Help Center", icon: helpIcon },

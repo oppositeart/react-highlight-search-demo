@@ -52,7 +52,7 @@ label:has(> .styled-checkbox:disabled) {
 
 /* Checkbox mark checked */
 .styled-checkbox:checked {
-  background: #00e883;
+  background: var(--green);
   border-color: #15ed06;
 }
 .styled-checkbox:checked::before {

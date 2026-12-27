@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration } from "react-router";
 
 import { ScrollTopButton } from "./ScrollTopButton";
 import { SideMenu } from "./SideMenu";
@@ -13,6 +13,8 @@ const MainLayout = () => {
       <main className="main-layout-outlet">
         <Outlet />
       </main>
+      {/* A new page opens at its top, "back" returns to the place it was left at */}
+      <ScrollRestoration />
     </div>
   );
 };

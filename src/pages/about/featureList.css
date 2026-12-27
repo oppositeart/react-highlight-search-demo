@@ -1,0 +1,51 @@
+/* Feature list styles */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius);
+    background: #28282b;
+    line-height: 1.55;
+  }
+
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.1em;
+  }
+
+  .icon {
+    color: var(--green);
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+  }
+
+  a {
+    /* The links of a row are on one line */
+    margin-top: auto;
+    padding-top: 10px;
+    border-radius: 4px;
+    color: #aaa5ff;
+    font-weight: 600;
+
+    &:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 2px;
+    }
+  }
+}
