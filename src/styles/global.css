@@ -82,6 +82,8 @@ textarea {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Mobile browsers flash a blue or gray rectangle over a tapped element, the controls have their own styles */
+  -webkit-tap-highlight-color: transparent;
 }
 
 #root {

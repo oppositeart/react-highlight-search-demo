@@ -71,8 +71,11 @@
       #000 calc(100% - var(--fade-right)),
       transparent
     );
-    animation: linear both;
     animation-name: tabs-fade-left, tabs-fade-right;
+    /* Not the "animation" shorthand: the build turns its duration into 0s, and the left edge is always faded */
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(self inline);
     animation-range:
       0 56px,

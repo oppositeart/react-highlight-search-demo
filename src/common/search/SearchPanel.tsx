@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { useHighlightSearch } from "react-highlight-search";
+import arrowDownIcon from "../../assets/icons/arrow-down.svg";
+import arrowUpIcon from "../../assets/icons/arrow-up.svg";
+import { Icon } from "../icon";
 import { SEARCH_SETTINGS, type SearchStatus } from "./useSearchField.ts";
 import "./searchMatches.css";
 import "./searchPanel.css";
@@ -79,7 +82,7 @@ const SearchPanel = ({
           aria-label="Previous match"
           title="Previous match (Shift+Enter)"
         >
-          ↑
+          <Icon src={arrowUpIcon} size={18} />
         </button>
         <button
           type="button"
@@ -89,7 +92,7 @@ const SearchPanel = ({
           aria-label="Next match"
           title="Next match (Enter)"
         >
-          ↓
+          <Icon src={arrowDownIcon} size={18} />
         </button>
       </div>
 
