@@ -2,6 +2,8 @@
 
 A small admin panel that shows what [react-highlight-search](https://www.npmjs.com/package/react-highlight-search) can do: find text anywhere inside React components, highlight it and move between the matches.
 
+**[Open the demo](https://oppositeart.github.io/react-highlight-search-demo/)**
+
 All data is made up and lives in [src/api](src/api). There is no backend.
 
 ## Run it
