@@ -9,7 +9,6 @@
 
   > p,
   .about-intro p {
-    max-width: 75ch;
     margin: 10px 0 0;
   }
 
@@ -25,10 +24,22 @@
 }
 
 .about-intro {
-  padding: 24px 28px;
-  border: 2px solid var(--control-border);
+  position: relative;
+  padding: 26px 30px;
   border-radius: var(--radius);
-  background: #28282b;
+  background: var(--item-bg);
+
+  /* The same gradient border and background as the sections of the accordion have */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: var(--item-border);
+    mask: var(--border-mask);
+    pointer-events: none;
+  }
 
   h3 {
     margin: 0;
@@ -63,13 +74,13 @@
   }
 
   @media (max-width: 768px) {
-    padding: 20px 16px;
+    padding: 22px 18px;
   }
 
   /* Phones: the whole command is visible */
   @media (max-width: 480px) {
     pre {
-      padding-inline: 12px;
+      padding-inline: 10px;
       font-size: 12px;
     }
   }

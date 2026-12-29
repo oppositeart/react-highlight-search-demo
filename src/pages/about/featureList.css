@@ -11,11 +11,23 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 16px 20px;
-    border: 2px solid var(--control-border);
+    position: relative;
+    padding: 18px 22px;
     border-radius: var(--radius);
-    background: #28282b;
+    background: var(--item-bg);
     line-height: 1.55;
+
+    /* The same gradient border and background as the sections of the accordion have */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      border-radius: inherit;
+      background: var(--item-border);
+      mask: var(--border-mask);
+      pointer-events: none;
+    }
   }
 
   h4 {
