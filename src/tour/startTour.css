@@ -1,0 +1,86 @@
+/* Start tour button styles */
+
+.start-tour {
+  position: fixed;
+  right: 21px;
+  bottom: 17px;
+  /* Above the page, under the open drawer */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  border: 2px solid var(--green-dark);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  box-shadow: var(--shadow);
+  color: var(--match-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--duration),
+    border-color var(--duration),
+    box-shadow var(--duration);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--green-light);
+    outline: none;
+    box-shadow: var(--green-glow);
+  }
+}
+
+/* Draws attention to the button after the site is loaded */
+.start-tour--new {
+  animation: start-tour-bounce 0.6s 0.2s;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Three jumps, each lower than the previous one: slows down on the way up, speeds up on the way down.
+   Moves with "translate", because "transform" makes room for the "Top" button */
+@keyframes start-tour-bounce {
+  0%,
+  42%,
+  74%,
+  100% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  21% {
+    translate: 0 -28px;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+
+  58% {
+    translate: 0 -15px;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+
+  87% {
+    translate: 0 -6px;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+}
+
+/* Makes room for the "Top" button, which takes the corner when the page is scrolled */
+.scroll-top--visible ~ .start-tour {
+  transform: translateX(-60px);
+}
+
+/* No room side by side: the button for the code example is there */
+@media (max-width: 900px), (max-height: 480px) {
+  .scroll-top--visible ~ .start-tour {
+    transform: translateY(-70px);
+  }
+}
+
+@media (max-width: 768px), (max-height: 480px) {
+  .start-tour {
+    bottom: 21px;
+  }
+}

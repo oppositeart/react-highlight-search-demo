@@ -16,13 +16,16 @@ textarea {
     rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   /* Glow around focused elements and some hovered ones, similar to the glow of the active tab */
   --focus-glow: 0 0 10px 2px #4f46e598, 0 0 28px 8px #4e46e52d;
+  --green-glow: 0 0 10px 2px #00e88380, 0 0 28px 8px #00e88326;
 
   /* Purple of the controls: main, light (hover and focus), dark (end of the gradients) */
   --purple: #4f46e5;
   --purple-light: #7c75ff;
   --purple-dark: #3c36a9;
-  /* Checked checkboxes and the icons of the features */
+  /* Checked checkboxes, the icons of the features and the button of the tour */
   --green: #00e883;
+  --green-light: #9dffd2;
+  --green-dark: #00a35c;
   --text-muted: #c8c6e0;
 
   /* Inputs, selects, round buttons */

@@ -71,6 +71,12 @@ Search in a table with 1,000 rows, on every key press.
 
 Code: [TransactionsPage.tsx](src/pages/transactions/TransactionsPage.tsx), [TransactionsTable.tsx](src/pages/transactions/TransactionsTable.tsx), [useRendererComparison.ts](src/pages/transactions/useRendererComparison.ts)
 
+## Tour
+
+"Start tour" on the About page leads over all pages in nine steps: it opens a page, starts a search there and explains the result. The steps are in [tourSteps.ts](src/tour/tourSteps.ts), they press the "Try:" buttons of the pages by their titles, so a renamed button has to be renamed there too.
+
+The highlighting and the card come from [driver.js](https://driverjs.com), opening the pages and starting the searches is in [createTour.ts](src/tour/createTour.ts). The code of the tour is loaded when the button is pressed.
+
 ## How the search is built
 
 Every page with a search has the same three parts:
@@ -98,4 +104,4 @@ Matches are shown with the CSS Custom Highlight API, which doesn't change the DO
 
 ## Built with
 
-React 19, TypeScript, Vite, React Router and plain CSS. The code examples are colored by [prism-react-renderer](https://github.com/FormidableLabs/prism-react-renderer).
+React 19, TypeScript, Vite, React Router and plain CSS. The code examples are colored by [prism-react-renderer](https://github.com/FormidableLabs/prism-react-renderer), the tour uses [driver.js](https://driverjs.com).

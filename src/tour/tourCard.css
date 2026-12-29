@@ -1,0 +1,135 @@
+/* Card and highlight of the tour, on top of the styles of driver.js */
+
+.driver-popover.tour-card {
+  --driver-popover-font-family: var(--sans);
+
+  max-width: 340px;
+  padding: 18px 20px;
+  border: 2px solid var(--control-border);
+  border-radius: var(--radius);
+  background: #1a1923;
+  box-shadow: var(--shadow);
+  color: var(--text);
+
+  /* The next page is being opened. The card keeps its size for the scrolling to the next element, and can get the focus */
+  .tour-page-change & {
+    opacity: 0;
+    animation: none;
+    pointer-events: none;
+  }
+
+  .driver-popover-title {
+    padding-right: 28px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .driver-popover-description {
+    margin-top: 8px;
+    color: var(--text-muted);
+
+    b {
+      color: var(--text);
+    }
+  }
+
+  .driver-popover-footer {
+    margin-top: 16px;
+  }
+
+  .driver-popover-progress-text {
+    color: var(--text-muted);
+  }
+
+  .driver-popover-navigation-btns {
+    gap: 8px;
+  }
+
+  .driver-popover-footer-btn {
+    margin: 0;
+    padding: 9px 18px;
+    border: 2px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    background: var(--control-bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+      border-color var(--duration),
+      box-shadow var(--duration);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--purple-light);
+      box-shadow: var(--focus-glow);
+    }
+  }
+
+  .driver-popover-next-btn {
+    background: var(--item-bg-active) border-box;
+  }
+
+  .driver-popover-close-btn {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 22px;
+    line-height: 36px;
+
+    &:hover {
+      color: var(--purple-light);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: -4px;
+      color: var(--text);
+    }
+  }
+
+  /* The background of the card continues in the arrow */
+  .driver-popover-arrow-side-left {
+    border-left-color: var(--purple-dark);
+  }
+  .driver-popover-arrow-side-right {
+    border-right-color: var(--purple-dark);
+  }
+  .driver-popover-arrow-side-top {
+    border-top-color: var(--purple-dark);
+  }
+  .driver-popover-arrow-side-bottom {
+    border-bottom-color: var(--purple-dark);
+  }
+
+  /* No room around the element: the card lies over its right part, the text of the pages starts on the left */
+  @media (min-width: 769px) {
+    &:has(.driver-popover-arrow-none) {
+      left: auto !important;
+      right: 16px !important;
+    }
+  }
+
+  /* Phones: attached to the bottom, so the card doesn't cover the highlighted element. driver.js sets the position inline */
+  @media (max-width: 768px) {
+    inset: auto 12px 12px !important;
+    width: auto;
+    max-width: none;
+
+    .driver-popover-arrow {
+      display: none;
+    }
+  }
+}
+
+/* While the next page is opened the whole screen is dark: the frame of the previous element has no meaning there.
+   The frame is a hole in the path, so the background takes the place of the path. The same color as overlayOpacity in createTour.ts */
+.tour-page-change .driver-overlay {
+  background: rgb(0 0 0 / 60%);
+
+  path {
+    opacity: 0 !important;
+  }
+}

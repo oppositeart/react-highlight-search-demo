@@ -63,7 +63,8 @@ const SearchPanel = ({
   };
 
   return (
-    <div className="search-panel" role="search">
+    // The tour waits for the status: the text below still shows the previous results while a search is pending
+    <div className="search-panel" role="search" data-status={status}>
       <div className="search-panel-row">
         <input
           type="search"

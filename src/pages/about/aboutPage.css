@@ -17,6 +17,11 @@
     font-family: ui-monospace, Consolas, monospace;
     letter-spacing: 0;
   }
+
+  /* The button of the tour stands above the "Top" button here, see startTour.css. The last text can be scrolled out from under it */
+  @media (max-width: 900px) {
+    padding-bottom: 64px;
+  }
 }
 
 .about-intro {
